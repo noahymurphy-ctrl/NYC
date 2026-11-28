@@ -162,11 +162,16 @@ section { scroll-margin-top: 60px; }
 .map-card { display: grid; grid-template-columns: 1fr 330px; border-radius: 14px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line-2); }
 .map-stage { position: relative; height: min(76vh, 740px); min-height: 460px; overflow: hidden; background: var(--water); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .map-stage.dragging { cursor: grabbing; }
-.map-stage > svg { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; display: block; transform-origin: 25% 25%; will-change: transform; }
+.scroller { position: absolute; inset: 0; overflow: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.map-card.full .scroller { overflow: scroll; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+.map-card.presenting .scroller { overflow: hidden; }
+.world { position: relative; transform-origin: 0 0; }
+#svg { position: absolute; display: block; overflow: visible; }
 .boro { fill: var(--land); stroke: var(--coast); stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .route { fill: none; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .5s var(--ease); }
-.overlay { position: absolute; inset: 0; pointer-events: none; }
-.overlay > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.layer { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.layer > * { position: absolute; left: 0; top: 0; }
+.traveler { will-change: transform; }
 .blabel { font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; translate: -50% -50%; transition: opacity .4s; }
 
 .pin { pointer-events: auto; width: 0; height: 0; transition: opacity .4s var(--ease); }
@@ -217,8 +222,8 @@ section { scroll-margin-top: 60px; }
 @keyframes present-in { from { opacity: 0; } }
 .map-card.presenting .map-stage { height: 100%; min-height: 0; touch-action: none; cursor: default; }
 .map-card.presenting .panel, .map-card.presenting .map-ui, .map-card.presenting .zoomhint, .map-card.presenting .hint { display: none; }
-.show { display: none; }
-.map-card.presenting .show { display: block; position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.tour { display: none; }
+.map-card.presenting .tour { display: block; position: absolute; inset: 0; z-index: 12; pointer-events: none; }
 .show-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; pointer-events: auto;
   padding: calc(12px + env(safe-area-inset-top)) 12px 30px; background: linear-gradient(var(--water) 30%, transparent); }
 .show-prog { flex: 1; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; margin-right: 4px; }
@@ -243,7 +248,7 @@ section { scroll-margin-top: 60px; }
 .sc-ph img { width: 100%; height: 100%; object-fit: cover; }
 .show-paused { position: absolute; left: 50%; top: 40%; translate: -50% -50%; background: var(--ink); color: var(--land); font-size: 13px; font-weight: 500;
   padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .3s; }
-.show.paused .show-paused { opacity: .9; }
+.tour.paused .show-paused { opacity: .9; }
 .hint { position: absolute; left: 50%; bottom: 60px; translate: -50% 0; z-index: 11; background: var(--ink); color: var(--land); font-size: 13px; padding: 7px 12px;
   border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
 .hint.show { opacity: .92; }
@@ -277,7 +282,7 @@ section { scroll-margin-top: 60px; }
   .map-ui.tl { right: 56px; }
 }
 .map-card.full { position: fixed; inset: 0; z-index: 60; border-radius: 0; grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
-.map-card.full .map-stage { height: auto; min-height: 0; touch-action: none; }
+.map-card.full .map-stage { height: auto; min-height: 0; touch-action: pan-x pan-y; cursor: default; }
 .map-card.full .panel { max-height: 38vh; border-left: 0; border-top: 1px solid var(--line); }
 @media (min-width: 901px) { .map-card.full { grid-template-columns: 1fr 350px; grid-template-rows: 1fr; } .map-card.full .panel { max-height: none; border-top: 0; border-left: 1px solid var(--line); } }
 
@@ -391,9 +396,11 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
       </div>
       <div class="map-card reveal" id="mapCard">
         <div class="map-stage" id="stage">
-          <svg id="svg" aria-hidden="true"><g id="vp"><g id="land"></g><g id="routes"></g></g></svg>
-          <div class="overlay" id="labels"></div>
-          <div class="overlay" id="pins"></div>
+          <div class="scroller" id="scroller"><div class="world" id="world">
+            <svg id="svg" aria-hidden="true"><g id="vp"><g id="land"></g><g id="routes"></g></g></svg>
+            <div class="layer" id="labels"></div>
+            <div class="layer" id="pins"></div>
+          </div></div>
           <div class="map-ui tl"><div class="seg" id="dayChips" role="group" aria-label="Filter by day"></div></div>
           <div class="map-ui tr">
             <div class="ctl">
@@ -410,7 +417,7 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
           </div>
           <div class="zoomhint meta" id="zoomhint">Zoom in for more</div>
           <div class="hint" id="hint"></div>
-          <div class="show" id="show">
+          <div class="tour" id="show">
             <div class="show-top">
               <div class="show-prog"><i id="showBar"></i></div>
               <button class="show-btn" id="showPause" aria-label="Pause"></button>
@@ -640,26 +647,45 @@ const viewFor = (b, pad = 60) => {
   return { s, tx: W / 2 - (b[0] + b[2]) / 2 * s, ty: H / 2 + 14 - (b[1] + b[3]) / 2 * s };
 };
 const clampS = s => Math.max(fitS * .6, Math.min(fitS * 16, s));
-const svgEl = $('#svg');
-let cS = null, cX = 0, cY = 0, commitT = 0;
-const commitLand = () => {
-  cS = S; cX = TX; cY = TY;
-  vp.setAttribute('transform', `translate(${(TX + W / 2).toFixed(2)},${(TY + H / 2).toFixed(2)}) scale(${S.toFixed(5)})`);
-  svgEl.style.transform = '';
+/* The map is laid out at scale S0 inside a native scroll area, so panning is the browser's own
+   scrolling and the dots ride along with it. Zooms show as a compositor transform over that
+   layout (dots counter-scaled so they keep their size), then the layout is redrawn at the new
+   scale once the motion stops. */
+const scroller = $('#scroller'), world = $('#world'), svgEl = $('#svg');
+svgEl.setAttribute('viewBox', `0 0 ${T.map.w} ${T.map.h}`);
+let S0 = 1, P = 0, liveOn = false, settleT = 0, flight = null;
+const scaleEls = () => [...Object.values(pinEls).map(pe => pe.el), ...labelEls.map(l => l.e), traveler];
+const layout = () => {
+  clearTimeout(settleT);
+  S0 = S; P = Math.ceil(Math.max(W, H));
+  world.style.width = Math.ceil(T.map.w * S0 + 2 * P) + 'px';
+  world.style.height = Math.ceil(T.map.h * S0 + 2 * P) + 'px';
+  world.style.transform = '';
+  svgEl.setAttribute('width', (T.map.w * S0).toFixed(1)); svgEl.setAttribute('height', (T.map.h * S0).toFixed(1));
+  svgEl.style.left = svgEl.style.top = P + 'px';
+  for (const p of T.places) { const st = pinEls[p.id].el.style; st.left = (p.x * S0 + P).toFixed(1) + 'px'; st.top = (p.y * S0 + P).toFixed(1) + 'px'; st.scale = ''; }
+  for (const l of labelEls) { l.e.style.left = (l.x * S0 + P).toFixed(1) + 'px'; l.e.style.top = (l.y * S0 + P).toFixed(1) + 'px'; l.e.style.scale = ''; }
+  traveler.style.scale = '';
+  scroller.scrollLeft = P - TX; scroller.scrollTop = P - TY;
+  TX = P - scroller.scrollLeft; TY = P - scroller.scrollTop;
+  liveOn = false; render();
 };
-const drawLand = () => {
-  if (cS === null) return commitLand();
-  const k = S / cS, dx = TX - cX * k, dy = TY - cY * k;
-  if (k > 2.5 || k < .5 || Math.abs(dx) > W * .45 || Math.abs(dy) > H * .45) return commitLand();
-  svgEl.style.transform = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${k.toFixed(5)})`;
-  clearTimeout(commitT); commitT = setTimeout(commitLand, 140);
+// show the camera (S, TX, TY) as a transform over the current layout; redraw when it drifts too far
+const live = () => {
+  const k = S / S0;
+  if (k > 3 || k < 1 / 3) return layout();
+  const sx = scroller.scrollLeft, sy = scroller.scrollTop;
+  world.style.transform = `translate3d(${(TX + sx - k * P).toFixed(2)}px,${(TY + sy - k * P).toFixed(2)}px,0) scale(${k.toFixed(5)})`;
+  const inv = (1 / k).toFixed(5); for (const e of scaleEls()) e.style.scale = inv;
+  liveOn = true; render();
 };
+const settle = (ms = 180) => { clearTimeout(settleT); settleT = setTimeout(layout, ms); };
 let raf = 0;
 const apply = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
+scroller.addEventListener('scroll', () => { if (liveOn || flight) return; TX = P - scroller.scrollLeft; TY = P - scroller.scrollTop; apply(); }, { passive: true });
 const render = () => {
-  drawLand();
   const z = S / fitS;
-  for (const l of labelEls) { l.e.style.transform = `translate3d(${(l.x * S + TX).toFixed(1)}px,${(l.y * S + TY).toFixed(1)}px,0)`; l.e.style.opacity = z > 3 ? 0 : 1; }
+  for (const l of labelEls) l.e.style.opacity = z > 3 ? 0 : 1;
   const inDay = p => !dayFilter || p.days.includes(dayFilter);
   // photo peeks first (they take more room), then names
   const boxes = [];
@@ -675,7 +701,6 @@ const render = () => {
   for (const p of (selected ? [places[selected], ...sortedPlaces.filter(q => q.id !== selected)] : sortedPlaces)) {
     const pe = pinEls[p.id];
     const x = p.x * S + TX, y = p.y * S + TY;
-    pe.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     if (!pe.w) pe.w = pe.lab.offsetWidth || p.name.length * 7 + 14;
     const r = [x + 9, y - 10, x + 11 + pe.w, y + 10];
     const want = presenting ? p.id === cur : selected === p.id || (z > LABEL_AT && inDay(p) && (byPlace[p.id] || z > LABEL_AT * 1.6));
@@ -684,41 +709,60 @@ const render = () => {
     pe.lab.classList.toggle('show', !!ok);
   }
   zoomHint.style.opacity = z > PEEK_AT ? 0 : 1;
-  if (trav) traveler.style.transform = `translate3d(${(trav.x * S + TX).toFixed(1)}px,${(trav.y * S + TY).toFixed(1)}px,0)`;
+  if (trav) traveler.style.transform = `translate3d(${(trav.x * S0 + P).toFixed(1)}px,${(trav.y * S0 + P).toFixed(1)}px,0)`;
 };
 const zoomHint = $('#zoomhint');
+const coarse = matchMedia('(pointer: coarse)').matches;
+if (coarse) zoomHint.textContent = 'Tap to explore';
 
 const resize = () => {
   const r = stage.getBoundingClientRect(), first = !W;
+  if (!first && r.width === W && r.height === H) return;
   const cx = (W / 2 - TX) / S, cy = (H / 2 - TY) / S;
   W = r.width; H = r.height;
   const v = viewFor(bounds(T.places.map(p => p.id)));
   fitS = v.s;
   if (first) { S = v.s; TX = v.tx; TY = v.ty; } else { TX = W / 2 - cx * S; TY = H / 2 - cy * S; }
-  cS = null; render();
+  if (flight) stopFlight();
+  layout();
 };
 new ResizeObserver(resize).observe(stage);
 
-let anim = 0;
+// camera flights are precomputed keyframes the browser plays on its own (full refresh rate)
+const ioCubic = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const stopFlight = () => {
+  if (!flight) return;
+  const f = flight; flight = null;
+  const c = f.at(Math.min(1, (f.anims[0].currentTime || 0) / f.dur));
+  S = c.s; TX = c.tx; TY = c.ty; layout();
+  f.anims.forEach(x => x.cancel()); f.res();
+};
 const flyTo = (v, dur = 900) => {
-  cancelAnimationFrame(anim); stopFling();
-  if (reduce) dur = 1;
-  const a = { s: S, cx: (W / 2 - TX) / S, cy: (H / 2 - TY) / S };
-  const b = { s: v.s, cx: (W / 2 - v.tx) / v.s, cy: (H / 2 - v.ty) / v.s };
-  const t0 = performance.now();
+  stopFlight();
+  if (liveOn) layout();
+  if (reduce || !world.animate) { S = v.s; TX = v.tx; TY = v.ty; layout(); return Promise.resolve(); }
+  const a = { s: S, cx: (W / 2 - TX) / S, cy: (H / 2 - TY) / S }, b = { s: v.s, cx: (W / 2 - v.tx) / v.s, cy: (H / 2 - v.ty) / v.s };
+  const at = t => { const e = ioCubic(t), s = a.s * Math.pow(b.s / a.s, e); return { s, tx: W / 2 - (a.cx + (b.cx - a.cx) * e) * s, ty: H / 2 - (a.cy + (b.cy - a.cy) * e) * s }; };
+  const sx = scroller.scrollLeft, sy = scroller.scrollTop, N = 30, wk = [], pk = [];
+  for (let i = 0; i <= N; i++) {
+    const c = at(i / N), k = c.s / S0;
+    wk.push({ transform: `translate3d(${(c.tx + sx - k * P).toFixed(2)}px,${(c.ty + sy - k * P).toFixed(2)}px,0) scale(${k.toFixed(5)})` });
+    pk.push({ scale: (1 / k).toFixed(5) });
+  }
+  S = v.s; TX = v.tx; TY = v.ty; render();   // names and photos for where we're headed
   return new Promise(res => {
-    const step = t => {
-      const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      S = a.s * Math.pow(b.s / a.s, e);
-      TX = W / 2 - (a.cx + (b.cx - a.cx) * e) * S; TY = H / 2 - (a.cy + (b.cy - a.cy) * e) * S; render();
-      if (k < 1) anim = requestAnimationFrame(step); else res();
-    };
-    anim = requestAnimationFrame(step);
+    const opt = { duration: dur, easing: 'linear', fill: 'forwards' };
+    const anims = [world.animate(wk, opt), ...scaleEls().map(e => e.animate(pk, opt))];
+    flight = { anims, dur, at, res };
+    anims[0].finished.then(() => {
+      if (!flight || flight.anims !== anims) return;
+      flight = null; S = v.s; TX = v.tx; TY = v.ty; layout(); anims.forEach(x => x.cancel()); res();
+    }, () => {});
   });
 };
-const zoomAt = (f, px = W / 2, py = H / 2) => { const ns = clampS(S * f); TX = px - (px - TX) * ns / S; TY = py - (py - TY) * ns / S; S = ns; apply(); };
+const zoomLive = (f, px = W / 2, py = H / 2) => { stopFlight(); const ns = clampS(S * f); TX = px - (px - TX) * ns / S; TY = py - (py - TY) * ns / S; S = ns; live(); settle(); };
 const focusPlace = id => { const p = places[id], s = Math.max(S, fitS * 4.2); return flyTo({ s, tx: W / 2 - p.x * s, ty: H / 2 + 36 - p.y * s }); };
-const zoomBtn = f => { stopPlay(); const s = clampS(S * f); flyTo({ s, tx: W / 2 - (W / 2 - TX) * s / S, ty: H / 2 - (H / 2 - TY) * s / S }, 380); };
+const zoomBtn = f => { stopPlay(); const s = clampS(S * f); flyTo({ s, tx: W / 2 - (W / 2 - TX) * s / S, ty: H / 2 - (H / 2 - TY) * s / S }, 420); };
 $('#zin').onclick = () => zoomBtn(1.7); $('#zout').onclick = () => zoomBtn(1 / 1.7);
 const fitView = () => flyTo(viewFor(bounds(dayFilter ? T.routes[dayFilter] : T.places.map(p => p.id))));
 $('#zfit').onclick = () => { stopPlay(); select(null); fitView(); };
@@ -729,71 +773,60 @@ $('#zfull').onclick = () => {
 };
 addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('full') && !lb.classList.contains('open')) $('#zfull').click(); });
 
-// gestures, with a little momentum when you let go
-let dragged = false, drag = null, samples = [], flingRaf = 0;
-const track = (x, y) => { const t = performance.now(); samples.push({ x, y, t }); while (samples.length > 2 && t - samples[0].t > 90) samples.shift(); };
-const stopFling = () => { cancelAnimationFrame(flingRaf); samples = []; };
-const fling = () => {
-  if (samples.length < 2 || reduce) return (samples = []);
-  const a = samples[0], b = samples[samples.length - 1], dt = Math.max(16, b.t - a.t);
-  if (performance.now() - b.t > 60) return (samples = []);
-  let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt, last = performance.now();
-  samples = [];
-  const step = t => {
-    const d = Math.min(32, t - last); last = t;
-    TX += vx * d; TY += vy * d; const f = Math.pow(.94, d / 16); vx *= f; vy *= f;
-    apply();
-    if (Math.hypot(vx, vy) > .02) flingRaf = requestAnimationFrame(step);
-  };
-  flingRaf = requestAnimationFrame(step);
-};
+// gestures: one finger / trackpad pans natively (full screen); mouse drags; two fingers pinch
+let dragged = false, drag = null;
 const hintEl = $('#hint'); let hintT = 0;
 const showHint = t => { hintEl.textContent = t; hintEl.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => hintEl.classList.remove('show'), 1400); };
 stage.addEventListener('pointerdown', e => {
-  if (presenting || e.pointerType === 'touch' || e.button !== 0 || e.target.closest('.map-ui')) return;
-  drag = { x: e.clientX, y: e.clientY, tx: TX, ty: TY }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); track(e.clientX, e.clientY);
+  if (presenting || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.map-ui')) return;
+  drag = { x: e.clientX, y: e.clientY, sl: scroller.scrollLeft, st: scroller.scrollTop }; dragged = false; stopPlay(); stopFlight(); if (liveOn) layout();
 });
 addEventListener('pointermove', e => {
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!dragged && Math.hypot(dx, dy) > 4) { dragged = true; stage.classList.add('dragging'); }
-  if (dragged) { TX = drag.tx + dx; TY = drag.ty + dy; track(e.clientX, e.clientY); apply(); }
+  if (dragged) { scroller.scrollLeft = drag.sl - dx; scroller.scrollTop = drag.st - dy; }
 });
-addEventListener('pointerup', () => { if (drag) { drag = null; stage.classList.remove('dragging'); if (dragged) fling(); setTimeout(() => dragged = false, 0); } });
-stage.addEventListener('dblclick', e => { if (presenting || e.target.closest('.map-ui, .pin')) return; const r = stage.getBoundingClientRect(); stopPlay(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
+addEventListener('pointerup', () => { if (drag) { drag = null; stage.classList.remove('dragging'); setTimeout(() => dragged = false, 0); } });
+stage.addEventListener('dblclick', e => {
+  if (presenting || e.target.closest('.map-ui, .pin')) return;
+  const r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, s = clampS(S * 1.8);
+  stopPlay(); flyTo({ s, tx: px - (px - TX) * s / S, ty: py - (py - TY) * s / S }, 380);
+});
 stage.addEventListener('wheel', e => {
   if (presenting) { e.preventDefault(); return; }
   if (e.ctrlKey || e.metaKey) {
     e.preventDefault(); stopPlay();
     const r = stage.getBoundingClientRect();
-    zoomAt(Math.exp(-e.deltaY * (e.ctrlKey && !e.metaKey ? .012 : .004)), e.clientX - r.left, e.clientY - r.top);
-  } else if (card.classList.contains('full')) { e.preventDefault(); TX -= e.deltaX; TY -= e.deltaY; apply(); }
-  else if (Math.abs(e.deltaY) > 4) showHint(/Mac|iPhone|iPad/.test(navigator.platform) ? 'Pinch or ⌘ + scroll to zoom' : 'Ctrl + scroll to zoom');
+    zoomLive(Math.exp(-e.deltaY * (e.ctrlKey && !e.metaKey ? .012 : .004)), e.clientX - r.left, e.clientY - r.top);
+  } else if (!card.classList.contains('full') && Math.abs(e.deltaY) > 4) showHint(/Mac|iPhone|iPad/.test(navigator.platform) ? 'Pinch or ⌘ + scroll to zoom' : 'Ctrl + scroll to zoom');
 }, { passive: false });
 let touch = null;
-const tinfo = ts => { const a = ts[0], b = ts[1] || ts[0]; return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; };
+const tinfo = ts => { const a = ts[0], b = ts[1]; return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; };
 const full = () => card.classList.contains('full');
 stage.addEventListener('touchstart', e => {
-  if (presenting || e.target.closest('.map-ui')) return;
-  if (e.touches.length === 2 || (full() && e.touches.length === 1)) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); }
-  else touch = null;
+  if (presenting || e.target.closest('.map-ui') || e.touches.length !== 2) return;
+  const r = stage.getBoundingClientRect(), c = tinfo(e.touches);
+  stopPlay(); stopFlight();
+  touch = { d: c.d, s: S, x0: c.x, y0: c.y, mx: (c.x - r.left - TX) / S, my: (c.y - r.top - TY) / S };
+  dragged = false;
 }, { passive: true });
 stage.addEventListener('touchmove', e => {
-  if (presenting) return;
-  if (e.touches.length === 1 && !full()) return;
-  if (!touch || touch.n !== e.touches.length) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; return; }
-  e.preventDefault();
+  if (!touch || e.touches.length !== 2) return;
+  if (e.cancelable) e.preventDefault();
   const r = stage.getBoundingClientRect(), c = tinfo(e.touches);
-  const ns = touch.n === 2 && touch.d > 0 ? clampS(touch.s * c.d / touch.d) : touch.s;
-  const mx = (touch.x - r.left - touch.tx) / touch.s, my = (touch.y - r.top - touch.ty) / touch.s;
-  S = ns; TX = c.x - r.left - mx * S; TY = c.y - r.top - my * S; track(c.x, c.y);
-  if (Math.hypot(c.x - touch.x, c.y - touch.y) > 6 || Math.abs(c.d - touch.d) > 6) dragged = true;
-  apply();
+  S = clampS(touch.s * c.d / Math.max(1, touch.d));
+  TX = c.x - r.left - touch.mx * S; TY = c.y - r.top - touch.my * S;
+  if (Math.hypot(c.x - touch.x0, c.y - touch.y0) > 6 || Math.abs(c.d - touch.d) > 6) dragged = true;
+  live();
 }, { passive: false });
-stage.addEventListener('touchend', e => { const had = !!touch; touch = null; if (e.touches.length === 0) { if (had && dragged) fling(); else samples = []; setTimeout(() => dragged = false, 0); } });
+const pinchEnd = e => { if (!touch || e.touches.length >= 2) return; touch = null; layout(); setTimeout(() => dragged = false, 0); };
+stage.addEventListener('touchend', pinchEnd); stage.addEventListener('touchcancel', pinchEnd);
 stage.addEventListener('click', e => {
   if (presenting) { if (!e.target.closest('.show-card, .show-top')) setPaused(!paused); return; }
-  if (!dragged && !e.target.closest('.pin, .map-ui')) select(null);
+  if (dragged || e.target.closest('.pin, .map-ui')) return;
+  if (coarse && !full()) { $('#zfull').click(); return; }
+  select(null);
 });
 
 // day filter
@@ -876,7 +909,7 @@ const wide = () => W >= 720;
 const cardSpace = () => Math.min(H * .44, 340);
 const focusPt = () => wide() ? { x: (440 + W) / 2, y: H / 2 + 10 } : { x: W / 2, y: (76 + H - cardSpace()) / 2 };
 const viewArea = () => wide() ? { w: W - 520, h: H - 160 } : { w: W - 56, h: H - 120 - cardSpace() };
-const setCam = (x, y, s) => { const f = focusPt(); S = s; TX = f.x - x * s; TY = f.y - y * s; render(); };
+const setCam = (x, y, s) => { const f = focusPt(); S = s; TX = f.x - x * s; TY = f.y - y * s; live(); };
 const camNow = () => { const f = focusPt(); return { x: (f.x - TX) / S, y: (f.y - TY) / S, s: S }; };
 const fitIds = ids => { const b = bounds(ids), v = viewArea(); return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: Math.min(v.w / Math.max(b[2] - b[0], 30), v.h / Math.max(b[3] - b[1], 30)) * .92 }; };
 const glide = (to, dur, tok) => { const a = camNow(); return tween(dur, k => { const e = ease(k); setCam(a.x + (to.x - a.x) * e, a.y + (to.y - a.y) * e, a.s * Math.pow(to.s / a.s, e)); }, tok); };
@@ -932,7 +965,7 @@ const startShow = async () => {
   if (presenting) return;
   const days = dayFilter ? [dayFilter] : DAYS, tok = ++playToken;
   presenting = true; cur = null; trav = null;
-  stopFling(); cancelAnimationFrame(anim); select(null); setPaused(false);
+  stopFlight(); select(null); setPaused(false);
   card.classList.remove('full'); card.classList.add('presenting'); document.body.style.overflow = 'hidden';
   const total = days.reduce((t, d) => t + stopsOf(d).length, 0); let done = 0; showBar.style.width = '0%';
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
