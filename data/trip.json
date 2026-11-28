@@ -504,7 +504,7 @@
       "date": "2026-11-28",
       "label": "Saturday",
       "title": "Pancakes, a walk on the water, and home",
-      "steps": null,
+      "steps": 11837,
       "pages": [
         "07-sat.jpg"
       ],
@@ -540,8 +540,7 @@
         },
         {
           "text": "Emoji Burger delivery",
-          "type": "food",
-          "uncertain": true
+          "type": "food"
         },
         {
           "text": "AirTrain to JFK",
@@ -556,8 +555,7 @@
           "type": "food",
           "items": [
             "Everything bagel"
-          ],
-          "uncertain": true
+          ]
         }
       ]
     }
@@ -2683,6 +2681,6 @@
     ]
   },
   "totals": {
-    "steps": 95221
+    "steps": 107058
   }
 }

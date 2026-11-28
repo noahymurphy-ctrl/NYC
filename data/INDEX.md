@@ -193,16 +193,16 @@ Framed prints with camera data: 0748, 0760, 0820. 5764 (giant pigeon, Hall of Sc
 ## Site direction
 Fun and interactive · great typography · black, white and cream · optimized for Mac and mobile · super smooth and clean.
 
-## Saturday, Nov 28
+## Saturday, Nov 28 · *11,837 steps*
 *Source: `notebook/07-sat.jpg`*
 
 - Ricky's Cafe (diner) — Noah: buttermilk pancakes; Ryan (large): sausage, eggs, potatoes
 - Noah solo excursion
 - Long Island City Park / Hunters Point
 - Subway was closed, so a small walk home
-- Emoji Burger [?] delivery
+- Emoji Burger delivery
 - AirTrain to JFK
 - Arrive at the terminal
-- Leon Bagel [?] — everything bagel
+- Leon Bagel — everything bagel
 
-Photos: Vernon Blvd, the Gantry Plaza skyline, Hunters Point South (gull, geese, Williamsburg Bridge), Vernon Blvd–Jackson Av station. Friday night (confirmed): Elmhurst Av street-food skewers (0948, 0951), feet up at the apartment (0947). Orange juice (0950) left off the site. Saturday steps: to come. Times are estimates.
+Photos: Vernon Blvd, the Gantry Plaza skyline, Hunters Point South (gull, geese, Williamsburg Bridge), Vernon Blvd–Jackson Av station. Friday night (confirmed): Elmhurst Av street-food skewers (0948, 0951), feet up at the apartment (0947). Orange juice (0950) left off the site.  Times are estimates.

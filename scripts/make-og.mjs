@@ -20,7 +20,7 @@ html,body{margin:0;width:1200px;height:630px;background:#f3eee4;overflow:hidden}
 <div class="d">November 24 – 28, 2026</div>
 <div class="t">New<br>York</div>
 <div class="l">Five days, one pocket notebook, and a lot of walking.</div>
-<div class="s"><div>95,221<span>steps</span></div><div>34<span>places</span></div></div>
+<div class="s"><div>107,058<span>steps</span></div><div>34<span>places</span></div></div>
 <div class="c" style="left:820px;top:40px;transform:rotate(6deg)"><img src="${pic('0814')}"></div>
 <div class="c" style="left:600px;top:200px;transform:rotate(-5deg)"><img src="${pic('0868')}"></div>
 <div class="c" style="left:860px;top:250px;transform:rotate(2deg)"><img src="${pic('0927')}"></div>
