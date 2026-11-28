@@ -503,7 +503,7 @@
     {
       "date": "2026-11-28",
       "label": "Saturday",
-      "title": "Pancakes, then a solo walk on the water",
+      "title": "Pancakes, a walk on the water, and home",
       "steps": null,
       "pages": [
         "07-sat.jpg"
@@ -537,6 +537,27 @@
           "who": [
             "Noah"
           ]
+        },
+        {
+          "text": "Emoji Burger delivery",
+          "type": "food",
+          "uncertain": true
+        },
+        {
+          "text": "AirTrain to JFK",
+          "type": "travel"
+        },
+        {
+          "text": "Arrive at the terminal",
+          "type": "travel"
+        },
+        {
+          "text": "Leon Bagel",
+          "type": "food",
+          "items": [
+            "Everything bagel"
+          ],
+          "uncertain": true
         }
       ]
     }
@@ -2657,7 +2678,8 @@
       "gantry",
       "hps",
       "vernon",
-      "home"
+      "home",
+      "jfk"
     ]
   },
   "totals": {

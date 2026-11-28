@@ -200,5 +200,9 @@ Fun and interactive · great typography · black, white and cream · optimized f
 - Noah solo excursion
 - Long Island City Park / Hunters Point
 - Subway was closed, so a small walk home
+- Emoji Burger [?] delivery
+- AirTrain to JFK
+- Arrive at the terminal
+- Leon Bagel [?] — everything bagel
 
 Photos: Vernon Blvd, the Gantry Plaza skyline, Hunters Point South (gull, geese, Williamsburg Bridge), Vernon Blvd–Jackson Av station. Friday night (confirmed): Elmhurst Av street-food skewers (0948, 0951), feet up at the apartment (0947). Orange juice (0950) left off the site. Saturday steps: to come. Times are estimates.
