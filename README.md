@@ -2,7 +2,7 @@
 
 A photo journal of a five-day trip to New York (Nov 24–28, 2026), rebuilt from a pocket notebook.
 
-**Live:** https://noahymurphy-ctrl.github.io/nyc/
+**Live:** https://noahymurphy-ctrl.github.io/NYC/
 
 - Opening photo strip that scrolls natively (full refresh rate on ProMotion), tap to open
 - Black-and-white map of the five boroughs: a dot for every place, names and photos appear as you zoom, tap a dot for its photos, filter by day, or play the whole trip full screen
