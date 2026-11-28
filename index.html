@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>New York, November 2026</title>
+<meta name="description" content="Five days in New York, from a pocket notebook and the best photos." />
+<link rel="canonical" href="https://noahymurphy-ctrl.github.io/nyc/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="New York 2026" />
+<meta property="og:title" content="New York, November 2026" />
+<meta property="og:description" content="Five days, one pocket notebook, and a lot of walking." />
+<meta property="og:url" content="https://noahymurphy-ctrl.github.io/nyc/" />
+<meta property="og:image" content="https://noahymurphy-ctrl.github.io/nyc/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="New York, November 24 to 28, 2026, with photos of One World Trade in fog, the Elevated Acre and a ginkgo in Fort Tryon Park" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="New York, November 2026" />
+<meta name="twitter:description" content="Five days, one pocket notebook, and a lot of walking." />
+<meta name="twitter:image" content="https://noahymurphy-ctrl.github.io/nyc/og.jpg" />
+<meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="New York" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Geist:wght@300..650&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --paper: #f3eee4;
+  --paper-2: #ebe5d9;
+  --card: #f8f4ec;
+  --ink: #141413;
+  --ink-2: #55524c;
+  --ink-3: #8d897f;
+  --line: rgba(20,20,19,.10);
+  --line-2: rgba(20,20,19,.18);
+  --water: #e7e0d2;
+  --land: #f8f4ec;
+  --coast: rgba(20,20,19,.38);
+  --shadow: 0 1px 2px rgba(20,20,19,.06), 0 10px 30px rgba(20,20,19,.08);
+  --serif: "EB Garamond", "Adobe Garamond Pro", Garamond, Georgia, serif;
+  --sans: "Geist", -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --ease: cubic-bezier(.2,.7,.1,1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f0f0e; --paper-2: #1a1a18; --card: #161614;
+    --ink: #f3eee4; --ink-2: #bdb7aa; --ink-3: #807b72;
+    --line: rgba(243,238,228,.10); --line-2: rgba(243,238,228,.18);
+    --water: #0b0b0a; --land: #1b1a18; --coast: rgba(243,238,228,.3);
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f0f0e; --paper-2: #1a1a18; --card: #161614;
+  --ink: #f3eee4; --ink-2: #bdb7aa; --ink-3: #807b72;
+  --line: rgba(243,238,228,.10); --line-2: rgba(243,238,228,.18);
+  --water: #0b0b0a; --land: #1b1a18; --coast: rgba(243,238,228,.3);
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 var(--sans); letter-spacing: -.011em; font-feature-settings: "tnum" 0;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background .4s var(--ease), color .4s var(--ease);
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+.meta { font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--paper) 80%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.bar.scrolled { border-bottom-color: transparent; box-shadow: 0 1px 0 var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; padding-top: env(safe-area-inset-top); }
+.brand { font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: inherit; text-decoration: none; }
+.brand span { color: var(--ink-3); font-weight: 400; }
+.nav { display: flex; gap: 2px; align-items: center; }
+.nav a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 999px; transition: background .2s, color .2s; }
+.nav a:hover { background: var(--paper-2); color: var(--ink); }
+.theme { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; margin-left: 4px; transition: background .2s; }
+.theme:hover { background: var(--paper-2); }
+.theme svg { width: 16px; height: 16px; }
+@media (max-width: 640px) { .nav a.hide-sm { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { padding: clamp(28px, 6vw, 80px) 0 clamp(48px, 8vw, 110px); overflow-x: clip; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.title { font-family: var(--serif); font-weight: 400; font-size: clamp(84px, 11.5vw, 172px); line-height: .8; letter-spacing: -.055em; margin: 18px 0 0 -.04em; white-space: nowrap; }
+.title .w { display: inline-block; }
+.title .l { display: inline-block; opacity: 0; transform: translate3d(0,.3em,0); }
+html.ready .title .l { animation: rise 1s var(--ease) forwards; }
+.hero .meta, .lede, .stat { opacity: 0; }
+html.ready .hero .meta, html.ready .lede, html.ready .stat { animation: rise .9s var(--ease) both; }
+html.ready .hero .meta { animation-delay: .05s; }
+html.ready .lede { animation-delay: .55s; }
+html.ready .stat:nth-child(1) { animation-delay: .7s; } html.ready .stat:nth-child(2) { animation-delay: .76s; }
+html.ready .stat:nth-child(3) { animation-delay: .82s; } html.ready .stat:nth-child(4) { animation-delay: .88s; }
+html.ready .stat { transform: translate3d(0,10px,0); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.hero .meta { transform: none; }
+.lede { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.5; color: var(--ink-2); margin: 26px 0 0; max-width: 26em; }
+.stats { display: flex; gap: clamp(24px, 4vw, 48px); margin-top: 36px; flex-wrap: wrap; }
+.stat b { display: block; font-size: clamp(24px, 2.6vw, 30px); font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .strip-wrap { margin-inline: -16px; } }
+
+/* photo strip: native scrolling (120 Hz on ProMotion); tilt and scale follow scroll position in CSS */
+.strip-wrap { position: relative; min-width: 0; opacity: 0; transform: translate3d(0,16px,0); }
+html.ready .strip-wrap { animation: rise 1s .45s var(--ease) both; }
+.strip { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  padding: 14px 8% 20px; scroll-padding-inline: 8%; outline: none; -webkit-user-select: none; user-select: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip.dragging { scroll-snap-type: none; cursor: grabbing; }
+.strip figure { flex: 0 0 84%; margin: 0 1%; aspect-ratio: 4 / 5; position: relative; border-radius: 12px; overflow: hidden; background: var(--paper-2);
+  scroll-snap-align: center; scroll-snap-stop: always; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20,20,19,.08), 0 10px 28px rgba(20,20,19,.12); }
+.strip img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+.strip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 14px; color: #f6f2ea; font-size: 13px; font-weight: 500;
+  background: linear-gradient(transparent, rgba(0,0,0,.5)); display: flex; justify-content: space-between; gap: 8px; }
+.strip figcaption span + span { opacity: .75; font-weight: 400; }
+@supports (animation-timeline: view()) {
+  .strip figure { animation: strip-card linear both; animation-timeline: view(inline); }
+  @keyframes strip-card {
+    0% { transform: translate3d(8%,0,0) scale(.84) rotate(-6deg); opacity: .5; }
+    50% { transform: none; opacity: 1; }
+    100% { transform: translate3d(-8%,0,0) scale(.84) rotate(6deg); opacity: .5; }
+  }
+}
+.strip-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 2px; }
+.strip-ui button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); transition: background .2s, color .2s; }
+.strip-ui button:hover { background: var(--paper-2); color: var(--ink); }
+.strip-ui svg { width: 14px; height: 14px; }
+@media (pointer: coarse) { .strip-ui button { display: none; } }
+
+/* ---------- sections ---------- */
+section { scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; flex-wrap: wrap; }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: .86; letter-spacing: -.045em; margin: 0; }
+.sec-head p { margin: 0; color: var(--ink-2); max-width: 28em; font-size: 15px; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- map ---------- */
+.map-sec { padding: 0 0 clamp(64px, 9vw, 120px); }
+.map-card { display: grid; grid-template-columns: 1fr 330px; border-radius: 14px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line-2); }
+.map-stage { position: relative; height: min(76vh, 740px); min-height: 460px; overflow: hidden; background: var(--water); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map-stage.dragging { cursor: grabbing; }
+.map-stage > svg { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; display: block; transform-origin: 25% 25%; will-change: transform; }
+.boro { fill: var(--land); stroke: var(--coast); stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.route { fill: none; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .5s var(--ease); }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.overlay > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.blabel { font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; translate: -50% -50%; transition: opacity .4s; }
+
+.pin { pointer-events: auto; width: 0; height: 0; transition: opacity .4s var(--ease); }
+.pin::before { content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; } /* bigger tap target */
+.pin .dot { position: absolute; left: -4.5px; top: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink);
+  box-shadow: 0 0 0 2px var(--land); transition: transform .3s var(--ease), box-shadow .3s; }
+.pin.note .dot { background: var(--land); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 2px var(--land); }
+.pin:hover .dot { transform: scale(1.5); }
+.pin.sel .dot { transform: scale(1.6); box-shadow: 0 0 0 2px var(--land), 0 0 0 5px color-mix(in srgb, var(--ink) 16%, transparent); }
+.pin.dim { opacity: .14; }
+.pin .lab { position: absolute; left: 11px; top: -10px; white-space: nowrap; font-size: 12.5px; font-weight: 500; line-height: 20px; color: var(--ink);
+  padding: 0 7px; border-radius: 6px; background: color-mix(in srgb, var(--land) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transform: translateX(-3px); transition: opacity .25s, transform .3s var(--ease); pointer-events: none; }
+.pin .lab.show, .pin:hover .lab, .pin.sel .lab { opacity: 1; transform: none; }
+.pin:hover, .pin.sel { z-index: 5; }
+.peek { position: absolute; left: -28px; bottom: 12px; width: 56px; height: 56px; border-radius: 9px; overflow: hidden; background: var(--paper-2);
+  box-shadow: 0 0 0 2px var(--land), 0 6px 16px rgba(0,0,0,.18); opacity: 0; transform: translateY(6px) scale(.85); transform-origin: 50% 100%;
+  transition: opacity .35s var(--ease), transform .45s var(--ease); pointer-events: none; }
+.peek.show { opacity: 1; transform: none; pointer-events: auto; }
+.peek img { width: 100%; height: 100%; object-fit: cover; }
+.peek b { position: absolute; right: 4px; bottom: 4px; font-size: 10px; font-weight: 600; line-height: 16px; min-width: 16px; padding: 0 4px; border-radius: 8px;
+  background: rgba(0,0,0,.55); color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+.traveler { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); translate: -50% -50%; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 16%, transparent); opacity: 0; transition: opacity .3s; }
+
+.map-ui { position: absolute; z-index: 10; display: flex; gap: 8px; }
+.map-ui.tl { left: 12px; top: 12px; right: 60px; }
+.map-ui.tr { right: 12px; top: 12px; flex-direction: column; }
+.map-ui.bl { left: 12px; bottom: 12px; align-items: center; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px var(--line-2); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background .25s, color .25s; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--land); }
+.ctl { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line-2); }
+.ctl button { width: 34px; height: 34px; display: grid; place-items: center; transition: background .2s; }
+.ctl button + button { border-top: 1px solid var(--line); }
+.ctl button:hover { background: var(--paper-2); }
+.ctl svg { width: 14px; height: 14px; }
+.play { height: 34px; padding: 0 14px 0 11px; border-radius: 999px; background: var(--ink); color: var(--land); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
+.play svg { width: 12px; height: 12px; }
+.pin.ahead { opacity: .28; }
+.trail path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+
+/* ---------- presentation (Play the trip) ---------- */
+.map-card.presenting { position: fixed; inset: 0; z-index: 70; border-radius: 0; box-shadow: none; grid-template-columns: 1fr; grid-template-rows: 1fr; animation: present-in .5s var(--ease); }
+@keyframes present-in { from { opacity: 0; } }
+.map-card.presenting .map-stage { height: 100%; min-height: 0; touch-action: none; cursor: default; }
+.map-card.presenting .panel, .map-card.presenting .map-ui, .map-card.presenting .zoomhint, .map-card.presenting .hint { display: none; }
+.show { display: none; }
+.map-card.presenting .show { display: block; position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.show-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; pointer-events: auto;
+  padding: calc(12px + env(safe-area-inset-top)) 12px 30px; background: linear-gradient(var(--water) 30%, transparent); }
+.show-prog { flex: 1; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; margin-right: 4px; }
+.show-prog i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .9s var(--ease); }
+.show-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow: 0 0 0 1px var(--line-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.show-btn svg { width: 12px; height: 12px; }
+.show-card { position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 0; border-radius: 18px; overflow: hidden; pointer-events: auto;
+  background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: var(--shadow), 0 0 0 1px var(--line); opacity: 0; transform: translateY(18px);
+  transition: height .6s var(--ease), opacity .5s var(--ease), transform .7s var(--ease); }
+.show-card.on { opacity: 1; transform: none; }
+@media (min-width: 720px) { .show-card { left: 20px; right: auto; bottom: 20px; width: 400px; } }
+.sc { position: absolute; left: 0; right: 0; top: 0; padding: 16px; transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.sc.enter { opacity: 0; transform: translateY(10px); }
+.sc.leave { opacity: 0; transform: translateY(-6px); transition-duration: .35s; }
+.show-card.moving .sc:not(.leave) { opacity: .4; }
+.sc-name { font-family: var(--serif); font-size: 32px; line-height: 1; letter-spacing: -.035em; margin: 6px 0 4px; }
+.sc-sub { font-size: 14px; color: var(--ink-2); }
+.sc-ph { display: flex; gap: 6px; margin-top: 14px; height: min(34vw, 168px); }
+.sc-ph button { flex: 1; min-width: 0; border-radius: 10px; overflow: hidden; background: var(--paper-2); }
+.sc-ph img { width: 100%; height: 100%; object-fit: cover; }
+.show-paused { position: absolute; left: 50%; top: 40%; translate: -50% -50%; background: var(--ink); color: var(--land); font-size: 13px; font-weight: 500;
+  padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .3s; }
+.show.paused .show-paused { opacity: .9; }
+.hint { position: absolute; left: 50%; bottom: 60px; translate: -50% 0; z-index: 11; background: var(--ink); color: var(--land); font-size: 13px; padding: 7px 12px;
+  border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+.hint.show { opacity: .92; }
+.zoomhint { position: absolute; right: 12px; bottom: 14px; z-index: 6; pointer-events: none; transition: opacity .4s; }
+
+.panel { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; max-height: min(76vh, 740px); }
+.panel-in { overflow: auto; padding: 22px 20px 24px; overscroll-behavior: contain; flex: 1; }
+.panel h3 { font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; margin: 4px 0 4px; }
+.panel .sub { color: var(--ink-2); margin: 0 0 14px; font-size: 14px; }
+.panel .days { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tag { font-size: 11.5px; font-weight: 500; line-height: 22px; padding: 0 9px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pgrid button { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1; background: var(--paper-2); }
+.pgrid button:first-child:nth-last-child(odd) { grid-column: span 2; aspect-ratio: 3/2; }
+.pgrid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.pgrid button:hover img { transform: scale(1.04); }
+.empty-note { padding: 14px; border-radius: 10px; background: var(--paper-2); color: var(--ink-2); font-size: 14px; }
+.plist { list-style: none; margin: 14px 0 0; padding: 0; }
+.plist li + li { border-top: 1px solid var(--line); }
+.plist button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 9px 0; text-align: left; font-size: 14px; gap: 10px; transition: padding .25s var(--ease); }
+.plist button:hover { padding-left: 6px; }
+.k { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); margin-right: 10px; vertical-align: 2px; }
+.k.note { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.back { font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+.back:hover { color: var(--ink); }
+@media (max-width: 900px) {
+  .map-card { grid-template-columns: 1fr; }
+  .map-stage { height: 66vh; min-height: 420px; }
+  .panel { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+  .map-ui.tl { right: 56px; }
+}
+.map-card.full { position: fixed; inset: 0; z-index: 60; border-radius: 0; grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+.map-card.full .map-stage { height: auto; min-height: 0; touch-action: none; }
+.map-card.full .panel { max-height: 38vh; border-left: 0; border-top: 1px solid var(--line); }
+@media (min-width: 901px) { .map-card.full { grid-template-columns: 1fr 350px; grid-template-rows: 1fr; } .map-card.full .panel { max-height: none; border-top: 0; border-left: 1px solid var(--line); } }
+
+/* ---------- days ---------- */
+.days-sec { padding-bottom: 60px; }
+.day { display: grid; grid-template-columns: 290px 1fr; gap: clamp(20px, 4vw, 56px); padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line-2); }
+.day-side { position: sticky; top: 76px; align-self: start; }
+.day-n { font-family: var(--serif); font-size: clamp(104px, 12vw, 150px); line-height: .78; letter-spacing: -.06em; margin-left: -.04em; }
+.day-w { font-size: 17px; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 2px; }
+.day-t { color: var(--ink-2); margin: 0 0 18px; font-size: 15px; }
+.steps { margin: 0 0 20px; }
+.steps .track { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+.steps .track i { display: block; height: 100%; background: var(--ink); width: 0; transition: width 1.4s var(--ease); }
+.notes { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.notes li { padding: 6px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+.notes small { display: block; color: var(--ink-3); font-size: 13px; }
+.notes .who { font-size: 11.5px; font-weight: 500; color: var(--ink-3); margin-left: auto; white-space: nowrap; padding-top: 2px; }
+.textbtn { margin-top: 12px; font-size: 13px; font-weight: 500; color: var(--ink-2); display: inline-flex; gap: 5px; align-items: center; }
+.textbtn:hover { color: var(--ink); }
+.gallery { columns: 3 220px; column-gap: 12px; }
+.gallery figure { break-inside: avoid; margin: 0 0 14px; }
+.gallery button { display: block; width: 100%; border-radius: 8px; overflow: hidden; background: var(--paper-2); }
+.gallery img { width: 100%; height: auto; transition: transform .8s var(--ease), opacity .6s; opacity: 0; }
+.gallery img.ok { opacity: 1; }
+.gallery button:hover img { transform: scale(1.03); }
+.gallery figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px 0; font-size: 13px; color: var(--ink-2); }
+.gallery figcaption .meta { white-space: nowrap; }
+@media (max-width: 860px) {
+  .day { grid-template-columns: 1fr; }
+  .day-side { position: static; }
+  .gallery { columns: 2 140px; column-gap: 8px; }
+  .gallery figure { margin-bottom: 10px; }
+}
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line-2); padding: 48px 0 calc(56px + env(safe-area-inset-bottom)); }
+footer .wrap { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); line-height: .9; letter-spacing: -.04em; }
+
+/* ---------- lightbox ---------- */
+.lb { position: fixed; inset: 0; z-index: 80; background: #0c0c0b; color: #f3eee4; display: grid; grid-template-rows: auto minmax(0,1fr) auto; grid-template-columns: minmax(0,1fr);
+  opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility 0s .35s; }
+.lb.open { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
+.lb-top { display: flex; justify-content: space-between; align-items: center; padding: calc(12px + env(safe-area-inset-top)) 16px 8px; }
+.lb-top .meta { color: rgba(243,238,228,.55); }
+.lb-x { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.lb-x:hover { background: rgba(255,255,255,.1); }
+.lb-stage { position: relative; min-height: 0; touch-action: pan-y; }
+.lb-stage img { position: absolute; inset: 0 56px; margin: auto; width: auto; height: auto; max-width: calc(100% - 112px); max-height: 100%; object-fit: contain;
+  border-radius: 4px; transition: opacity .25s, transform .45s var(--ease); }
+.lb-stage img.out { opacity: 0; transform: scale(.985); }
+.lb-stage img.drag { transition: none; }
+.lb { transition: opacity .35s var(--ease), visibility 0s .35s, background-color .2s; }
+.lb-nav { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); }
+.lb-nav:hover { background: rgba(255,255,255,.16); }
+.lb-nav.p { left: 8px; } .lb-nav.n { right: 8px; }
+.lb-nav svg, .lb-x svg { width: 16px; height: 16px; }
+.lb-cap { padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.lb-cap h4 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.lb-cap p { margin: 3px 0 0; color: rgba(243,238,228,.6); font-size: 14px; }
+.lb-cap .meta { color: rgba(243,238,228,.5); }
+@media (max-width: 640px) { .lb-stage img { inset: 0 8px; max-width: calc(100% - 16px); } .lb-nav { display: none; } }
+
+@media (display-mode: standalone) {
+  html, body { overscroll-behavior-y: none; }
+  .bar, .map-ui, .seg, .play { -webkit-user-select: none; user-select: none; }
+  img { -webkit-touch-callout: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">New York <span>2026</span></a>
+    <button class="theme" id="theme" aria-label="Switch light or dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg>
+      </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="meta">November 24 – 28, 2026 · Thanksgiving week</div>
+        <h1 class="title" id="title" aria-label="New York">New York</h1>
+        <p class="lede">Five days, one pocket notebook, and a lot of walking.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="strip-wrap">
+        <div class="strip" id="strip" tabindex="0" role="region" aria-label="Photos, swipe sideways"></div>
+        <div class="strip-ui">
+          <button id="stripP" aria-label="Previous photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.5L4.5 7 9 11.5"/></svg></button>
+          <span class="meta" id="stripN">1 / 10</span>
+          <button id="stripN2" aria-label="Next photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2.5L9.5 7 5 11.5"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-sec" id="map">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Everywhere we went</h2>
+        <p>Every dot is a place. Zoom in to see names and photos, or tap a dot to open it.</p>
+      </div>
+      <div class="map-card reveal" id="mapCard">
+        <div class="map-stage" id="stage">
+          <svg id="svg" aria-hidden="true"><g id="vp"><g id="land"></g><g id="routes"></g></g></svg>
+          <div class="overlay" id="labels"></div>
+          <div class="overlay" id="pins"></div>
+          <div class="map-ui tl"><div class="seg" id="dayChips" role="group" aria-label="Filter by day"></div></div>
+          <div class="map-ui tr">
+            <div class="ctl">
+              <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5"><path d="M7 2v10M2 7h10"/></svg></button>
+              <button id="zout" aria-label="Zoom out"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10"/></svg></button>
+            </div>
+            <div class="ctl">
+              <button id="zfit" aria-label="Show everything"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"/></svg></button>
+              <button id="zfull" aria-label="Full screen"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1.5H1.5V5M1.5 1.5l4 4M9 12.5h3.5V9M12.5 12.5l-4-4"/></svg></button>
+            </div>
+          </div>
+          <div class="map-ui bl">
+            <button class="play" id="play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5v9L10.5 6z"/></svg><span>Play the trip</span></button>
+          </div>
+          <div class="zoomhint meta" id="zoomhint">Zoom in for more</div>
+          <div class="hint" id="hint"></div>
+          <div class="show" id="show">
+            <div class="show-top">
+              <div class="show-prog"><i id="showBar"></i></div>
+              <button class="show-btn" id="showPause" aria-label="Pause"></button>
+              <button class="show-btn" id="showClose" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+            </div>
+            <div class="show-card" id="showCard" aria-live="polite"></div>
+            <div class="show-paused">Paused · tap to resume</div>
+          </div>
+        </div>
+        <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="days-sec" id="days">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:8px">
+        <h2>Day by day</h2>
+        <p>Copied from the notebook, with the best photos from each day.</p>
+      </div>
+      <div id="dayList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">Written in a Moleskine,<br>rebuilt here.</div>
+    <div class="meta" id="foot"></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top"><span class="meta" id="lbCount"></span>
+    <button class="lb-x" id="lbX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="" />
+    <button class="lb-nav p" id="lbP" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button class="lb-nav n" id="lbN" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+  <div class="lb-cap"><div><h4 id="lbH"></h4><p id="lbP2"></p></div><span class="meta" id="lbM"></span></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const T = window.TRIP;
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DAYS = T.days.map(d => d.date);
+const SHORT = { '2026-11-24': 'Tue', '2026-11-25': 'Wed', '2026-11-26': 'Thu', '2026-11-27': 'Fri', '2026-11-28': 'Sat' };
+const dayIdx = d => DAYS.indexOf(d);
+const places = Object.fromEntries(T.places.map(p => [p.id, p]));
+const photos = T.photos.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+const byPlace = {};
+for (const p of photos) (byPlace[p.placeId] ??= []).push(p);
+const img = (id, small) => `img/${small ? 's/' : ''}${id}.jpg`;
+const fmtTime = t => { const [H, M] = t.split(':').map(Number); return `${(H % 12) || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
+const n = x => x.toLocaleString('en-US');
+const stopsOf = d => T.routes[d].filter((x, k, a) => x !== a[k - 1]);
+
+/* ---------- theme + bar ---------- */
+const root = document.documentElement;
+try { const t = localStorage.getItem('nyc-theme'); if (t) root.dataset.theme = t; } catch {}
+$('#theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('nyc-theme', root.dataset.theme); } catch {}
+  syncMeta();
+};
+function syncMeta() {
+  if (!root.dataset.theme) return;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.content = root.dataset.theme === 'dark' ? '#0f0f0e' : '#f3eee4'; });
+}
+syncMeta();
+const bar = $('#bar');
+addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* ---------- hero ---------- */
+const sp = w => [...w].map(c => `<span class="l">${c}</span>`).join('');
+const title = $('#title');
+title.innerHTML = `<span class="w">${sp('New')}</span> <span class="w">${sp('York')}</span>`;
+title.querySelectorAll('.l').forEach((l, i) => l.style.animationDelay = `${120 + i * 55}ms`);
+
+$('#stats').innerHTML = [[T.days.length, 'days'], [T.places.length, 'places'], [T.totals.steps, 'steps'], [photos.length, 'photos']]
+  .map(([v, k]) => `<div class="stat"><b>${n(v)}</b><span class="meta">${k}</span></div>`).join('');
+// start the intro once the Garamond is in, so the headline never swaps fonts mid-animation
+const fontsIn = Promise.race([document.fonts ? document.fonts.load('400 120px "EB Garamond"').then(() => document.fonts.ready) : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
+fontsIn.then(() => requestAnimationFrame(() => root.classList.add('ready')));
+
+const deckIds = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750'];
+// photo strip: the browser scrolls it natively, so the finger drag runs at the display's full refresh rate
+const strip = $('#strip'), stripN = $('#stripN');
+const stripPhotos = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean);
+strip.innerHTML = stripPhotos.map((p, i) => `<figure data-id="${p.id}"><img src="img/m/${p.id}.jpg" alt="${esc(p.caption)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"><figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption></figure>`).join('');
+const figs = [...strip.children];
+let stripI = 0;
+const stripIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { stripI = figs.indexOf(e.target); stripN.textContent = `${stripI + 1} / ${figs.length}`; }
+}), { root: strip, threshold: .6 });
+figs.forEach(f => stripIO.observe(f));
+const stripGo = d => figs[Math.max(0, Math.min(figs.length - 1, stripI + d))].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+$('#stripP').onclick = () => stripGo(-1); $('#stripN2').onclick = () => stripGo(1);
+strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stripGo(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stripGo(-1); } });
+// mouse: drag to scroll (touch and trackpads already scroll natively)
+let md = null, mdMoved = false;
+strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; md = { x: e.clientX, l: strip.scrollLeft }; mdMoved = false; });
+addEventListener('pointermove', e => {
+  if (!md) return; const dx = e.clientX - md.x;
+  if (!mdMoved && Math.abs(dx) > 4) { mdMoved = true; strip.classList.add('dragging'); }
+  if (mdMoved) strip.scrollLeft = md.l - dx;
+});
+addEventListener('pointerup', () => {
+  if (!md) return; md = null;
+  if (mdMoved) { const keep = strip.scrollLeft; strip.classList.remove('dragging'); strip.scrollLeft = keep; const c = figs.reduce((b, f) => Math.abs(f.offsetLeft + f.offsetWidth / 2 - strip.scrollLeft - strip.clientWidth / 2) < Math.abs(b.offsetLeft + b.offsetWidth / 2 - strip.scrollLeft - strip.clientWidth / 2) ? f : b); c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+});
+strip.addEventListener('click', e => { if (mdMoved) return; const f = e.target.closest('figure'); if (f) openLb(f.dataset.id, stripPhotos); });
+
+/* ---------- lightbox ---------- */
+const lb = $('#lb'), lbImg = $('#lbImg');
+let lbList = photos, lbI = 0, lastFocus = null;
+const lbShow = (i, dir = 0) => {
+  lbI = (i + lbList.length) % lbList.length;
+  const p = lbList[lbI];
+  lbImg.classList.add('out');
+  const im = new Image(); im.src = img(p.id);
+  const swap = () => {
+    lbImg.src = im.src; lbImg.alt = p.caption;
+    if (dir) { lbImg.classList.add('drag'); lbImg.style.transform = `translateX(${dir * 48}px)`; lbImg.offsetWidth; lbImg.classList.remove('drag'); lbImg.style.transform = ''; }
+    lbImg.classList.remove('out');
+  };
+  im.decode ? im.decode().then(swap, swap) : (im.onload = swap);
+  $('#lbH').textContent = p.caption;
+  $('#lbP2').textContent = `${p.place} · ${T.days[dayIdx(p.date)].label}, ${fmtTime(p.time)}`;
+  $('#lbM').textContent = p.exif || '';
+  $('#lbCount').textContent = `${lbI + 1} / ${lbList.length}`;
+  [lbI + 1, lbI - 1].forEach(k => { const q = lbList[(k + lbList.length) % lbList.length]; if (q) new Image().src = img(q.id); });
+};
+const openLb = (id, list = photos) => {
+  lbList = list; lastFocus = document.activeElement;
+  lbShow(list.findIndex(p => p.id === id));
+  lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('#lbX').focus();
+};
+const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = card.classList.contains('full') ? 'hidden' : ''; lastFocus?.focus?.(); };
+$('#lbX').onclick = closeLb;
+lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'lbStage') closeLb(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowRight') lbShow(lbI + 1, 1);
+  if (e.key === 'ArrowLeft') lbShow(lbI - 1, -1);
+});
+let lt = null;
+const lbStage = $('#lbStage');
+lbStage.addEventListener('touchstart', e => { if (e.touches.length === 1) lt = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), axis: null }; else lt = null; }, { passive: true });
+lbStage.addEventListener('touchmove', e => {
+  if (!lt) return;
+  const dx = e.touches[0].clientX - lt.x, dy = e.touches[0].clientY - lt.y;
+  if (!lt.axis && Math.hypot(dx, dy) > 8) lt.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  if (!lt.axis) return;
+  e.preventDefault(); lbImg.classList.add('drag'); lt.dx = dx; lt.dy = dy;
+  if (lt.axis === 'x') lbImg.style.transform = `translateX(${dx}px)`;
+  else { const k = Math.max(0, dy); lbImg.style.transform = `translateY(${k}px) scale(${1 - Math.min(k, 400) / 2000})`; lb.style.backgroundColor = `rgba(12,12,11,${1 - Math.min(k, 300) / 450})`; }
+}, { passive: false });
+lbStage.addEventListener('touchend', () => {
+  if (!lt || !lt.axis) return (lt = null);
+  const v = (lt.axis === 'x' ? lt.dx : lt.dy) / Math.max(1, performance.now() - lt.t);
+  lbImg.classList.remove('drag'); lb.style.backgroundColor = '';
+  if (lt.axis === 'x' && (Math.abs(lt.dx) > 70 || Math.abs(v) > .45)) {
+    const dir = lt.dx < 0 ? 1 : -1;
+    lbImg.style.transform = `translateX(${-dir * innerWidth * .6}px)`; lbImg.classList.add('out');
+    setTimeout(() => { lbImg.style.transform = ''; lbShow(lbI + dir, dir); }, 180);
+  } else if (lt.axis === 'y' && (lt.dy > 110 || v > .5)) { lbImg.style.transform = ''; closeLb(); }
+  else lbImg.style.transform = '';
+  lt = null;
+});
+$('#lbP').onclick = () => lbShow(lbI - 1, -1); $('#lbN').onclick = () => lbShow(lbI + 1, 1);
+
+/* ---------- map ---------- */
+const stage = $('#stage'), vp = $('#vp'), pinsEl = $('#pins'), labelsEl = $('#labels'), panel = $('#panel'), card = $('#mapCard');
+const NS = 'http://www.w3.org/2000/svg';
+for (const b of T.map.boroughs) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', b.d); p.setAttribute('class', 'boro'); $('#land').appendChild(p); }
+
+const routeEls = {};
+DAYS.forEach((d, i) => {
+  const stops = stopsOf(d).map(id => places[id]);
+  let dp = `M${stops[0].x},${stops[0].y}`;
+  for (let k = 1; k < stops.length; k++) {
+    const a = stops[k - 1], b = stops[k], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
+    dp += ` Q${(mx - dy * .14).toFixed(1)},${(my + dx * .14).toFixed(1)} ${b.x},${b.y}`;
+  }
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', dp); p.setAttribute('class', 'route');
+  $('#routes').appendChild(p); routeEls[d] = p;
+});
+
+const labelEls = T.map.labels.filter(l => !l.water).map(l => {
+  const e = h('div', { class: 'blabel' }, esc(l.t)); labelsEl.appendChild(e); return { e, x: l.x[0], y: l.x[1] };
+});
+const traveler = h('div', { class: 'traveler' }); labelsEl.appendChild(traveler);
+
+const pinEls = {};
+const prio = p => (byPlace[p.id]?.length || 0) * 10 + p.days.length;
+const sortedPlaces = T.places.slice().sort((a, b) => prio(b) - prio(a));
+for (const p of T.places) {
+  const ph = byPlace[p.id] || [];
+  const el = h('button', { class: 'pin' + (ph.length ? '' : ' note'), 'aria-label': `${p.name}${ph.length ? `, ${ph.length} photo${ph.length > 1 ? 's' : ''}` : ', from the notebook'}` });
+  el.innerHTML = `<span class="dot"></span><span class="lab">${esc(p.name)}</span>` +
+    (ph.length ? `<span class="peek"><img src="${img(ph[0].id, 1)}" alt="" loading="lazy" decoding="async">${ph.length > 1 ? `<b>${ph.length}</b>` : ''}</span>` : '');
+  el.addEventListener('click', e => { if (dragged || presenting) return; e.stopPropagation(); stopPlay(); select(p.id, true); });
+  pinsEl.appendChild(el);
+  pinEls[p.id] = { el, lab: el.querySelector('.lab'), pk: el.querySelector('.peek'), p, w: 0 };
+}
+
+// view: screen = map * S + T
+let S = 1, TX = 0, TY = 0, W = 0, H = 0, fitS = 1, dayFilter = null, selected = null, presenting = false, cur = null, trav = null;
+const LABEL_AT = 1.7, PEEK_AT = 3.4;
+const bounds = ids => {
+  const pts = ids.map(id => places[id]), xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+};
+const viewFor = (b, pad = 60) => {
+  const bw = Math.max(b[2] - b[0], 40), bh = Math.max(b[3] - b[1], 40);
+  const s = Math.min((W - pad * 2) / bw, (H - pad * 2 - 40) / bh);
+  return { s, tx: W / 2 - (b[0] + b[2]) / 2 * s, ty: H / 2 + 14 - (b[1] + b[3]) / 2 * s };
+};
+const clampS = s => Math.max(fitS * .6, Math.min(fitS * 16, s));
+const svgEl = $('#svg');
+let cS = null, cX = 0, cY = 0, commitT = 0;
+const commitLand = () => {
+  cS = S; cX = TX; cY = TY;
+  vp.setAttribute('transform', `translate(${(TX + W / 2).toFixed(2)},${(TY + H / 2).toFixed(2)}) scale(${S.toFixed(5)})`);
+  svgEl.style.transform = '';
+};
+const drawLand = () => {
+  if (cS === null) return commitLand();
+  const k = S / cS, dx = TX - cX * k, dy = TY - cY * k;
+  if (k > 2.5 || k < .5 || Math.abs(dx) > W * .45 || Math.abs(dy) > H * .45) return commitLand();
+  svgEl.style.transform = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${k.toFixed(5)})`;
+  clearTimeout(commitT); commitT = setTimeout(commitLand, 140);
+};
+let raf = 0;
+const apply = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
+const render = () => {
+  drawLand();
+  const z = S / fitS;
+  for (const l of labelEls) { l.e.style.transform = `translate3d(${(l.x * S + TX).toFixed(1)}px,${(l.y * S + TY).toFixed(1)}px,0)`; l.e.style.opacity = z > 3 ? 0 : 1; }
+  const inDay = p => !dayFilter || p.days.includes(dayFilter);
+  // photo peeks first (they take more room), then names
+  const boxes = [];
+  const peekOrder = selected ? [places[selected], ...sortedPlaces.filter(p => p.id !== selected)] : sortedPlaces;
+  for (const p of peekOrder) {
+    const pe = pinEls[p.id]; if (!pe.pk) continue;
+    const x = p.x * S + TX, y = p.y * S + TY, r = [x - 32, y - 74, x + 32, y - 12];
+    const want = !presenting && (selected === p.id || (z > PEEK_AT && inDay(p)));
+    const ok = want && x > -40 && x < W + 40 && y > 0 && y < H + 80 && !boxes.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+    if (ok) boxes.push(r);
+    pe.pk.classList.toggle('show', !!ok);
+  }
+  for (const p of (selected ? [places[selected], ...sortedPlaces.filter(q => q.id !== selected)] : sortedPlaces)) {
+    const pe = pinEls[p.id];
+    const x = p.x * S + TX, y = p.y * S + TY;
+    pe.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+    if (!pe.w) pe.w = pe.lab.offsetWidth || p.name.length * 7 + 14;
+    const r = [x + 9, y - 10, x + 11 + pe.w, y + 10];
+    const want = presenting ? p.id === cur : selected === p.id || (z > LABEL_AT && inDay(p) && (byPlace[p.id] || z > LABEL_AT * 1.6));
+    const ok = want && !boxes.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+    if (ok) boxes.push(r);
+    pe.lab.classList.toggle('show', !!ok);
+  }
+  zoomHint.style.opacity = z > PEEK_AT ? 0 : 1;
+  if (trav) traveler.style.transform = `translate3d(${(trav.x * S + TX).toFixed(1)}px,${(trav.y * S + TY).toFixed(1)}px,0)`;
+};
+const zoomHint = $('#zoomhint');
+
+const resize = () => {
+  const r = stage.getBoundingClientRect(), first = !W;
+  const cx = (W / 2 - TX) / S, cy = (H / 2 - TY) / S;
+  W = r.width; H = r.height;
+  const v = viewFor(bounds(T.places.map(p => p.id)));
+  fitS = v.s;
+  if (first) { S = v.s; TX = v.tx; TY = v.ty; } else { TX = W / 2 - cx * S; TY = H / 2 - cy * S; }
+  cS = null; render();
+};
+new ResizeObserver(resize).observe(stage);
+
+let anim = 0;
+const flyTo = (v, dur = 900) => {
+  cancelAnimationFrame(anim); stopFling();
+  if (reduce) dur = 1;
+  const a = { s: S, cx: (W / 2 - TX) / S, cy: (H / 2 - TY) / S };
+  const b = { s: v.s, cx: (W / 2 - v.tx) / v.s, cy: (H / 2 - v.ty) / v.s };
+  const t0 = performance.now();
+  return new Promise(res => {
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      S = a.s * Math.pow(b.s / a.s, e);
+      TX = W / 2 - (a.cx + (b.cx - a.cx) * e) * S; TY = H / 2 - (a.cy + (b.cy - a.cy) * e) * S; render();
+      if (k < 1) anim = requestAnimationFrame(step); else res();
+    };
+    anim = requestAnimationFrame(step);
+  });
+};
+const zoomAt = (f, px = W / 2, py = H / 2) => { const ns = clampS(S * f); TX = px - (px - TX) * ns / S; TY = py - (py - TY) * ns / S; S = ns; apply(); };
+const focusPlace = id => { const p = places[id], s = Math.max(S, fitS * 4.2); return flyTo({ s, tx: W / 2 - p.x * s, ty: H / 2 + 36 - p.y * s }); };
+const zoomBtn = f => { stopPlay(); const s = clampS(S * f); flyTo({ s, tx: W / 2 - (W / 2 - TX) * s / S, ty: H / 2 - (H / 2 - TY) * s / S }, 380); };
+$('#zin').onclick = () => zoomBtn(1.7); $('#zout').onclick = () => zoomBtn(1 / 1.7);
+const fitView = () => flyTo(viewFor(bounds(dayFilter ? T.routes[dayFilter] : T.places.map(p => p.id))));
+$('#zfit').onclick = () => { stopPlay(); select(null); fitView(); };
+$('#zfull').onclick = () => {
+  const on = !card.classList.contains('full');
+  card.classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : '';
+  $('#zfull').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+};
+addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('full') && !lb.classList.contains('open')) $('#zfull').click(); });
+
+// gestures, with a little momentum when you let go
+let dragged = false, drag = null, samples = [], flingRaf = 0;
+const track = (x, y) => { const t = performance.now(); samples.push({ x, y, t }); while (samples.length > 2 && t - samples[0].t > 90) samples.shift(); };
+const stopFling = () => { cancelAnimationFrame(flingRaf); samples = []; };
+const fling = () => {
+  if (samples.length < 2 || reduce) return (samples = []);
+  const a = samples[0], b = samples[samples.length - 1], dt = Math.max(16, b.t - a.t);
+  if (performance.now() - b.t > 60) return (samples = []);
+  let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt, last = performance.now();
+  samples = [];
+  const step = t => {
+    const d = Math.min(32, t - last); last = t;
+    TX += vx * d; TY += vy * d; const f = Math.pow(.94, d / 16); vx *= f; vy *= f;
+    apply();
+    if (Math.hypot(vx, vy) > .02) flingRaf = requestAnimationFrame(step);
+  };
+  flingRaf = requestAnimationFrame(step);
+};
+const hintEl = $('#hint'); let hintT = 0;
+const showHint = t => { hintEl.textContent = t; hintEl.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => hintEl.classList.remove('show'), 1400); };
+stage.addEventListener('pointerdown', e => {
+  if (presenting || e.pointerType === 'touch' || e.button !== 0 || e.target.closest('.map-ui')) return;
+  drag = { x: e.clientX, y: e.clientY, tx: TX, ty: TY }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); track(e.clientX, e.clientY);
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!dragged && Math.hypot(dx, dy) > 4) { dragged = true; stage.classList.add('dragging'); }
+  if (dragged) { TX = drag.tx + dx; TY = drag.ty + dy; track(e.clientX, e.clientY); apply(); }
+});
+addEventListener('pointerup', () => { if (drag) { drag = null; stage.classList.remove('dragging'); if (dragged) fling(); setTimeout(() => dragged = false, 0); } });
+stage.addEventListener('dblclick', e => { if (presenting || e.target.closest('.map-ui, .pin')) return; const r = stage.getBoundingClientRect(); stopPlay(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
+stage.addEventListener('wheel', e => {
+  if (presenting) { e.preventDefault(); return; }
+  if (e.ctrlKey || e.metaKey) {
+    e.preventDefault(); stopPlay();
+    const r = stage.getBoundingClientRect();
+    zoomAt(Math.exp(-e.deltaY * (e.ctrlKey && !e.metaKey ? .012 : .004)), e.clientX - r.left, e.clientY - r.top);
+  } else if (card.classList.contains('full')) { e.preventDefault(); TX -= e.deltaX; TY -= e.deltaY; apply(); }
+  else if (Math.abs(e.deltaY) > 4) showHint(/Mac|iPhone|iPad/.test(navigator.platform) ? 'Pinch or ⌘ + scroll to zoom' : 'Ctrl + scroll to zoom');
+}, { passive: false });
+let touch = null;
+const tinfo = ts => { const a = ts[0], b = ts[1] || ts[0]; return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; };
+const full = () => card.classList.contains('full');
+stage.addEventListener('touchstart', e => {
+  if (presenting || e.target.closest('.map-ui')) return;
+  if (e.touches.length === 2 || (full() && e.touches.length === 1)) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); }
+  else touch = null;
+}, { passive: true });
+stage.addEventListener('touchmove', e => {
+  if (presenting) return;
+  if (e.touches.length === 1 && !full()) return;
+  if (!touch || touch.n !== e.touches.length) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; return; }
+  e.preventDefault();
+  const r = stage.getBoundingClientRect(), c = tinfo(e.touches);
+  const ns = touch.n === 2 && touch.d > 0 ? clampS(touch.s * c.d / touch.d) : touch.s;
+  const mx = (touch.x - r.left - touch.tx) / touch.s, my = (touch.y - r.top - touch.ty) / touch.s;
+  S = ns; TX = c.x - r.left - mx * S; TY = c.y - r.top - my * S; track(c.x, c.y);
+  if (Math.hypot(c.x - touch.x, c.y - touch.y) > 6 || Math.abs(c.d - touch.d) > 6) dragged = true;
+  apply();
+}, { passive: false });
+stage.addEventListener('touchend', e => { const had = !!touch; touch = null; if (e.touches.length === 0) { if (had && dragged) fling(); else samples = []; setTimeout(() => dragged = false, 0); } });
+stage.addEventListener('click', e => {
+  if (presenting) { if (!e.target.closest('.show-card, .show-top')) setPaused(!paused); return; }
+  if (!dragged && !e.target.closest('.pin, .map-ui')) select(null);
+});
+
+// day filter
+const chipsEl = $('#dayChips');
+const chipAll = h('button', { 'aria-pressed': 'true' }, 'All');
+chipsEl.appendChild(chipAll);
+const chipEls = DAYS.map(d => {
+  const c = h('button', { 'aria-pressed': 'false' }, SHORT[d]);
+  c.onclick = () => { stopPlay(); setDay(dayFilter === d ? null : d, true); };
+  chipsEl.appendChild(c); return c;
+});
+chipAll.onclick = () => { stopPlay(); setDay(null, true); };
+const setDay = (d, fly) => {
+  dayFilter = d;
+  chipAll.setAttribute('aria-pressed', String(!d));
+  chipEls.forEach((c, i) => c.setAttribute('aria-pressed', String(DAYS[i] === d)));
+  for (const k in routeEls) routeEls[k].style.opacity = k === d ? .75 : 0;
+  for (const id in pinEls) pinEls[id].el.classList.toggle('dim', !!d && !pinEls[id].p.days.includes(d));
+  if (fly) { select(null); fitView(); }
+  if (!selected) renderPanel();
+  apply();
+};
+
+// side panel
+const renderPanel = () => {
+  if (selected) {
+    const p = places[selected], ph = byPlace[p.id] || [];
+    panel.innerHTML = `<button class="back" id="pBack">← All places</button>
+      <div class="meta">${esc(p.borough)}</div>
+      <h3>${esc(p.name)}</h3>${p.sub ? `<p class="sub">${esc(p.sub)}</p>` : ''}
+      <div class="days">${p.days.map(d => `<span class="tag">${T.days[dayIdx(d)].label}</span>`).join('')}</div>
+      ${ph.length ? `<div class="pgrid">${ph.map(q => `<button data-id="${q.id}" aria-label="${esc(q.caption)}"><img src="${img(q.id, 1)}" alt="${esc(q.caption)}" loading="lazy"></button>`).join('')}</div>`
+        : `<div class="empty-note">No photos here, just a line in the notebook.</div>`}`;
+    $('#pBack').onclick = () => { select(null); fitView(); };
+    panel.querySelectorAll('.pgrid button').forEach(b => b.onclick = () => openLb(b.dataset.id, ph));
+  } else {
+    const d = dayFilter ? T.days[dayIdx(dayFilter)] : null;
+    const list = d ? T.routes[dayFilter].filter((x, k, a) => a.indexOf(x) === k).map(id => places[id])
+      : T.places.slice().sort((a, b) => prio(b) - prio(a));
+    panel.innerHTML = `<div class="meta">${d ? `${d.label}${d.steps ? ` · ${n(d.steps)} steps` : ''}` : 'Nov 24 – 28'}</div>
+      <h3>${d ? esc(d.title) : `${T.places.length} places in five days`}</h3>
+      <div class="legend"><span><span class="k"></span>Photos</span><span><span class="k note"></span>Notebook only</span></div>
+      <ul class="plist">${list.map(p => `<li><button data-id="${p.id}"><span><span class="k ${byPlace[p.id] ? '' : 'note'}"></span>${esc(p.name)}</span><span class="meta">${byPlace[p.id]?.length || ''}</span></button></li>`).join('')}</ul>`;
+    panel.querySelectorAll('.plist button').forEach(b => b.onclick = () => { stopPlay(); select(b.dataset.id, true); });
+  }
+  panel.scrollTop = 0;
+};
+const select = (id, fly) => {
+  if (selected) pinEls[selected].el.classList.remove('sel');
+  selected = id;
+  if (id) pinEls[id].el.classList.add('sel');
+  renderPanel(); apply();
+  if (id && fly) focusPlace(id);
+};
+
+// play the trip: a full-screen tour, camera glides stop to stop, one card crossfades
+const showEl = $('#show'), showCard = $('#showCard'), showBar = $('#showBar'), pauseBtn = $('#showPause'), playBtn = $('#play');
+const trailG = document.createElementNS(NS, 'g'); trailG.setAttribute('class', 'trail'); vp.appendChild(trailG);
+const PAUSE_I = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="1.5" width="2.5" height="9" rx=".8"/><rect x="7" y="1.5" width="2.5" height="9" rx=".8"/></svg>';
+const PLAY_I = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9L10.5 6z"/></svg>';
+let playToken = 0, paused = false;
+// time only moves while not paused; resolves false if the tour was closed
+const tween = (dur, fn, tok, motion = true) => new Promise(res => {
+  if (reduce && motion) dur = 1;
+  let el = 0, last = performance.now();
+  const step = t => {
+    if (tok !== playToken) return res(false);
+    if (!paused) el += Math.min(48, t - last);
+    last = t;
+    const k = Math.min(1, el / dur); fn(k);
+    if (k < 1) requestAnimationFrame(step); else res(true);
+  };
+  requestAnimationFrame(step);
+});
+const hold = (ms, tok) => tween(ms, () => {}, tok, false);
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeS = k => (1 - Math.cos(Math.PI * k)) / 2;
+// aim the camera at the open part of the screen: above the card on phones, beside it on wider screens
+const wide = () => W >= 720;
+const cardSpace = () => Math.min(H * .44, 340);
+const focusPt = () => wide() ? { x: (440 + W) / 2, y: H / 2 + 10 } : { x: W / 2, y: (76 + H - cardSpace()) / 2 };
+const viewArea = () => wide() ? { w: W - 520, h: H - 160 } : { w: W - 56, h: H - 120 - cardSpace() };
+const setCam = (x, y, s) => { const f = focusPt(); S = s; TX = f.x - x * s; TY = f.y - y * s; render(); };
+const camNow = () => { const f = focusPt(); return { x: (f.x - TX) / S, y: (f.y - TY) / S, s: S }; };
+const fitIds = ids => { const b = bounds(ids), v = viewArea(); return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: Math.min(v.w / Math.max(b[2] - b[0], 30), v.h / Math.max(b[3] - b[1], 30)) * .92 }; };
+const glide = (to, dur, tok) => { const a = camNow(); return tween(dur, k => { const e = ease(k); setCam(a.x + (to.x - a.x) * e, a.y + (to.y - a.y) * e, a.s * Math.pow(to.s / a.s, e)); }, tok); };
+const segCtrl = (a, b) => ({ x: (a.x + b.x) / 2 - (b.y - a.y) * .14, y: (a.y + b.y) / 2 + (b.x - a.x) * .14 });
+const travel = (a, b, sEnd, tok) => {
+  const c = segCtrl(a, b), len = Math.hypot(b.x - a.x, b.y - a.y), v = viewArea();
+  const s0 = S, sMid = Math.min(s0, sEnd, Math.min(v.w, v.h) * .75 / Math.max(len, 1));
+  const dip = Math.min(0, Math.log(sMid) - (Math.log(s0) + Math.log(sEnd)) / 2);
+  const dur = Math.max(1200, Math.min(2800, 900 + len * Math.sqrt(s0 * sEnd) * .8));
+  const path = document.createElementNS(NS, 'path'); trailG.appendChild(path);
+  return tween(dur, k => {
+    const e = easeS(k), u = 1 - e;
+    const pt = { x: u * u * a.x + 2 * u * e * c.x + e * e * b.x, y: u * u * a.y + 2 * u * e * c.y + e * e * b.y };
+    path.setAttribute('d', `M${a.x},${a.y}Q${a.x + (c.x - a.x) * e},${a.y + (c.y - a.y) * e} ${pt.x},${pt.y}`);
+    trav = pt;
+    setCam(pt.x, pt.y, Math.exp(Math.log(s0) + (Math.log(sEnd) - Math.log(s0)) * e + dip * Math.sin(Math.PI * e)));
+  }, tok);
+};
+// the card: build the next layer early so its photos are decoded before it shows
+const prep = html => {
+  const l = h('div', { class: 'sc enter' }, html);
+  const imgs = [...l.querySelectorAll('img')];
+  const ready = Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 800))]);
+  return { l, ready, photos: imgs.length };
+};
+const swapCard = async ({ l, ready }) => {
+  await ready;
+  const old = [...showCard.querySelectorAll('.sc:not(.leave)')];
+  showCard.appendChild(l);
+  showCard.style.height = l.offsetHeight + 'px';
+  showCard.classList.add('on');
+  old.forEach(o => { o.classList.add('leave'); setTimeout(() => o.remove(), 500); });
+  setTimeout(() => l.classList.remove('enter'), old.length ? 160 : 30);
+  l.querySelectorAll('.sc-ph button').forEach(b => b.onclick = e => {
+    e.stopPropagation(); setPaused(true);
+    openLb(b.dataset.id, photos.filter(q => q.placeId === b.dataset.p && q.date === b.dataset.d));
+  });
+};
+const dayOf = d => T.days[dayIdx(d)];
+const introCard = (d, i, total) => prep(`<div class="meta">Day ${i + 1} of ${total}${dayOf(d).steps ? ` · ${n(dayOf(d).steps)} steps` : ''}</div>
+  <div class="sc-name">${esc(dayOf(d).label)}</div><div class="sc-sub">${esc(dayOf(d).title)}</div>`);
+const stopCard = (d, k, stops, p) => {
+  const ph = stops.indexOf(p.id) === k ? (byPlace[p.id] || []).filter(q => q.date === d).slice(0, 3) : [];
+  return prep(`<div class="meta">${esc(dayOf(d).label)} · ${k + 1} of ${stops.length}</div>
+    <div class="sc-name">${esc(p.name)}</div>${p.sub ? `<div class="sc-sub">${esc(p.sub)}</div>` : ''}
+    ${ph.length ? `<div class="sc-ph">${ph.map(q => `<button data-id="${q.id}" data-p="${p.id}" data-d="${d}" aria-label="${esc(q.caption)}"><img src="${img(q.id, 1)}" alt="${esc(q.caption)}"></button>`).join('')}</div>` : ''}`);
+};
+const setPaused = v => {
+  paused = v; showEl.classList.toggle('paused', v);
+  pauseBtn.innerHTML = v ? PLAY_I : PAUSE_I; pauseBtn.setAttribute('aria-label', v ? 'Play' : 'Pause');
+};
+const startShow = async () => {
+  if (presenting) return;
+  const days = dayFilter ? [dayFilter] : DAYS, tok = ++playToken;
+  presenting = true; cur = null; trav = null;
+  stopFling(); cancelAnimationFrame(anim); select(null); setPaused(false);
+  card.classList.remove('full'); card.classList.add('presenting'); document.body.style.overflow = 'hidden';
+  const total = days.reduce((t, d) => t + stopsOf(d).length, 0); let done = 0; showBar.style.width = '0%';
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  resize();
+  for (let i = 0; i < days.length; i++) {
+    const d = days[i], stops = stopsOf(d), zStop = Math.min(fitIds(T.routes[d]).s * 2.4, fitS * 7);
+    setDay(d, false); routeEls[d].style.opacity = .14;
+    trailG.innerHTML = ''; trav = null; cur = null; traveler.style.opacity = 0;
+    stops.forEach(id => pinEls[id].el.classList.add('ahead'));
+    await swapCard(introCard(d, i, days.length));
+    if (!await glide(fitIds(T.routes[d]), i ? 1600 : 1300, tok)) return;
+    if (!await hold(1400, tok)) return;
+    let prev = null;
+    for (let k = 0; k < stops.length; k++) {
+      const p = places[stops[k]], next = stopCard(d, k, stops, p);
+      if (!prev) { if (!await glide({ x: p.x, y: p.y, s: zStop }, 1400, tok)) return; trav = { x: p.x, y: p.y }; traveler.style.opacity = 1; render(); }
+      else { showCard.classList.add('moving'); const ok = await travel(prev, p, zStop, tok); showCard.classList.remove('moving'); if (!ok) return; }
+      cur = p.id; pinEls[p.id].el.classList.remove('ahead'); render();
+      showBar.style.width = (++done / total * 100) + '%';
+      await swapCard(next); if (tok !== playToken) return;
+      if (!await hold(next.photos ? 2600 + 700 * (next.photos - 1) : 1300, tok)) return;
+      prev = p;
+    }
+    cur = null; render();
+    if (!await hold(500, tok)) return;
+  }
+  traveler.style.opacity = 0; cur = null;
+  await swapCard(prep(`<div class="meta">November 24 – 28</div><div class="sc-name">That’s the trip</div>
+    <div class="sc-sub">${n(T.totals.steps)} steps · ${T.places.length} places · ${photos.length} photos</div>`));
+  if (!await glide(fitIds(T.places.map(p => p.id)), 1600, tok)) return;
+  if (!await hold(2400, tok)) return;
+  endShow();
+};
+const endShow = () => {
+  if (!presenting) return;
+  playToken++; presenting = false; cur = null; trav = null; setPaused(false);
+  traveler.style.opacity = 0; trailG.innerHTML = '';
+  document.querySelectorAll('.pin.ahead').forEach(e => e.classList.remove('ahead'));
+  showCard.classList.remove('on'); showCard.style.height = '0px'; showCard.innerHTML = '';
+  card.classList.remove('presenting'); document.body.style.overflow = '';
+  setDay(null, false);
+  requestAnimationFrame(() => { resize(); fitView(); });
+};
+const stopPlay = endShow;
+playBtn.onclick = e => { e.stopPropagation(); startShow(); };
+pauseBtn.onclick = e => { e.stopPropagation(); setPaused(!paused); };
+$('#showClose').onclick = e => { e.stopPropagation(); endShow(); };
+addEventListener('keydown', e => {
+  if (!presenting || lb.classList.contains('open')) return;
+  if (e.key === 'Escape') endShow();
+  if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
+});
+
+/* ---------- days ---------- */
+const maxSteps = Math.max(...T.days.map(d => d.steps || 0));
+const dayList = $('#dayList');
+T.days.forEach(d => {
+  const ph = photos.filter(p => p.date === d.date);
+  const el = h('article', { class: 'day', id: `d-${d.date}` });
+  const entries = d.entries, lim = 12;
+  const li = e => `<li><span>${esc(e.text)}${e.items ? `<small>${e.items.map(esc).join(' · ')}</small>` : ''}${e.note ? `<small>${esc(e.note)}</small>` : ''}</span>${e.who ? `<span class="who">${e.who.join(' + ')}</span>` : ''}</li>`;
+  el.innerHTML = `
+    <div class="day-side reveal">
+      <div class="day-n">${+d.date.slice(8)}</div>
+      <div class="day-w">${esc(d.label)}, November ${+d.date.slice(8)}</div>
+      <p class="day-t">${esc(d.title)}</p>
+      ${d.steps ? `<div class="steps"><span class="meta">${n(d.steps)} steps${d.stepsNote ? ' · ' + esc(d.stepsNote) : ''}</span><div class="track"><i data-w="${(d.steps / maxSteps * 100).toFixed(1)}%"></i></div></div>` : ''}
+      <ul class="notes">${entries.slice(0, lim).map(li).join('')}</ul>
+      ${entries.length > lim ? `<button class="textbtn more">${entries.length - lim} more from the notebook</button><br>` : ''}
+      <button class="textbtn onmap">See ${SHORT[d.date]} on the map →</button>
+    </div>
+    <div class="gallery">${ph.map(p => `<figure class="reveal"><button data-id="${p.id}" aria-label="${esc(p.caption)}"><img src="${img(p.id, 1)}" srcset="${img(p.id, 1)} 720w, ${img(p.id)} 1600w" sizes="(max-width: 860px) 50vw, 300px" width="${p.w}" height="${p.h}" alt="${esc(p.caption)}" loading="lazy" decoding="async"></button><figcaption><span>${esc(p.caption)}</span><span class="meta">${fmtTime(p.time)}</span></figcaption></figure>`).join('')}</div>`;
+  dayList.appendChild(el);
+  const more = el.querySelector('.more');
+  if (more) more.onclick = () => { el.querySelector('.notes').innerHTML = entries.map(li).join(''); more.nextElementSibling?.remove(); more.remove(); };
+  el.querySelector('.onmap').onclick = () => { document.getElementById('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => setDay(d.date, true), 450); };
+  el.querySelectorAll('.gallery button').forEach(b => b.onclick = () => openLb(b.dataset.id));
+  el.querySelectorAll('.gallery img').forEach(im => { const ok = () => im.classList.add('ok'); im.complete ? ok() : im.addEventListener('load', ok); });
+});
+$('#foot').textContent = `${n(T.totals.steps)} steps · ${T.places.length} places · ${photos.length} photos`;
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll?.('.track i').forEach(t => t.style.width = t.dataset.w);
+  io.unobserve(e.target);
+}), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// works offline once installed (GitHub Pages); harmless where service workers aren't allowed
+if ('serviceWorker' in navigator) addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} });
+
+setDay(null, false);
+})();
+</script>
+</body>
+</html>
