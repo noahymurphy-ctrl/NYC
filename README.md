@@ -27,7 +27,8 @@ A photo journal of Thanksgiving week in New York, rebuilt page by page from a no
 | **The map** | Black and white, with a dot for every stop. Zoom in for names and photos, or pick a day. |
 | **Play the trip** | The map flies from stop to stop and draws each day's route as it goes. |
 | **Day by day** | The notebook, transcribed, next to the best photos from each day. |
-| **Anywhere** | Light and dark mode, swipe-through photo viewer, works offline. |
+| **Time of day** | A slider in the top bar runs from dawn to midnight: the colors follow the light that week (sunset was 4:31) and the map rings the places we were at around that time. |
+| **Anywhere** | Swipe-through photo viewer, HDR photos on HDR screens, works offline. |
 
 ## The days
 

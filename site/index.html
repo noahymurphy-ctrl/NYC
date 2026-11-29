@@ -95,9 +95,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav { display: flex; gap: 2px; align-items: center; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 999px; transition: background .2s, color .2s; }
 .nav a:hover { background: var(--paper-2); color: var(--ink); }
-.theme { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; margin-left: 4px; transition: background .2s; }
-.theme:hover { background: var(--paper-2); }
-.theme svg { width: 16px; height: 16px; }
+.tod { display: flex; align-items: center; gap: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tod-t { font-size: 12px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 6.2ch; text-align: right; }
+.tod input { -webkit-appearance: none; appearance: none; width: clamp(112px, 22vw, 168px); height: 28px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.tod input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line-2);
+  background: linear-gradient(90deg, #1b2130 0%, #dfe3de 5.2%, #f3eee4 22%, #f3eee4 47%, #f1d9b8 58.2%, #3a2a44 58.7%, #18131e 64%, #0f0f0e 100%); }
+.tod input::-moz-range-track { height: 6px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line-2);
+  background: linear-gradient(90deg, #1b2130 0%, #dfe3de 5.2%, #f3eee4 22%, #f3eee4 47%, #f1d9b8 58.2%, #3a2a44 58.7%, #18131e 64%, #0f0f0e 100%); }
+.tod input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2.5px var(--paper), 0 1px 4px rgba(0,0,0,.3); }
+.tod input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2.5px var(--paper), 0 1px 4px rgba(0,0,0,.3); }
+.tod input:focus-visible { outline: none; }
+.tod input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2.5px var(--paper), 0 0 0 4.5px var(--ink-3); }
+/* places we were at around the chosen time */
+.pin.now .dot::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--ink); animation: now 2.4s cubic-bezier(.2,.7,.3,1) infinite; }
+@keyframes now { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
 @media (max-width: 640px) { .nav a.hide-sm { display: none; } }
 
 /* ---------- hero ---------- */
@@ -378,14 +389,51 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
   .reveal { opacity: 1; transform: none; }
 }
 </style>
+<script>
+/* time of day drives the theme: light from sunrise (6:56) to sunset (4:31, Thanksgiving week in NYC),
+   dark otherwise; within each, the paper colors drift from dawn to golden hour to dusk to night */
+(() => {
+  const RISE = 416, SET = 991;
+  const P = { // paper, paper-2, card, water, land
+    predawn: ['#10131a', '#1a1e26', '#151920', '#0b0e13', '#1b1f28'],
+    dawn:    ['#eef0ec', '#e3e6e1', '#f6f7f3', '#dde2dd', '#f6f7f3'],
+    day:     ['#f3eee4', '#ebe5d9', '#f8f4ec', '#e7e0d2', '#f8f4ec'],
+    golden:  ['#f6e8d6', '#eedbc4', '#fbf0e2', '#ecd9c2', '#fbf0e2'],
+    dusk:    ['#18131e', '#241c2a', '#1d1723', '#120e16', '#241c2b'],
+    night:   ['#0f0f0e', '#1a1a18', '#161614', '#0b0b0a', '#1b1a18'],
+  };
+  const LIGHT = [[RISE, 'dawn'], [600, 'day'], [870, 'day'], [SET, 'golden']];
+  const DARK = [[0, 'predawn'], [RISE, 'predawn'], [SET, 'dusk'], [1110, 'night'], [1440, 'night']];
+  const VARS = ['--paper', '--paper-2', '--card', '--water', '--land'];
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  const root = document.documentElement;
+  const TOD = window.TOD = {
+    RISE, SET, m: 720,
+    light: m => m >= RISE && m < SET,
+    set(m) {
+      TOD.m = m;
+      const keys = TOD.light(m) ? LIGHT : DARK;
+      let k = keys.findIndex(([at]) => at > m); if (k < 1) k = k === 0 ? 1 : keys.length - 1;
+      const [a0, n0] = keys[k - 1], [a1, n1] = keys[k], t = a1 > a0 ? Math.min(1, Math.max(0, (m - a0) / (a1 - a0))) : 0;
+      const pal = P[n0].map((c, i) => mix(c, P[n1][i], t));
+      VARS.forEach((v, i) => root.style.setProperty(v, pal[i]));
+      root.dataset.theme = TOD.light(m) ? 'light' : 'dark';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(x => { x.removeAttribute('media'); x.content = pal[0]; });
+    },
+  };
+  let m = null;
+  try { const s = JSON.parse(localStorage.getItem('nyc-tod')); if (s && Date.now() - s.at < 6 * 36e5) m = s.m; } catch {}
+  if (m == null) { const d = new Date(); m = d.getHours() * 60 + d.getMinutes(); if (m < 360) m = 1440; }
+  TOD.set(m);
+})();
+</script>
 </head>
 <body>
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="brand" href="#top">New York <span>2026</span></a>
-    <button class="theme" id="theme" aria-label="Switch light or dark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg>
-      </button>
+    <label class="tod"><span class="tod-t" id="todT"></span><input id="tod" type="range" min="360" max="1440" step="5" aria-label="Time of day, changes the colors"></label>
   </div>
 </header>
 
@@ -522,18 +570,15 @@ const stopsOf = d => T.routes[d].filter((x, k, a) => x !== a[k - 1]);
 
 /* ---------- theme + bar ---------- */
 const root = document.documentElement;
-try { const t = localStorage.getItem('nyc-theme'); if (t) root.dataset.theme = t; } catch {}
-$('#theme').onclick = () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('nyc-theme', root.dataset.theme); } catch {}
-  syncMeta();
-};
-function syncMeta() {
-  if (!root.dataset.theme) return;
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.content = root.dataset.theme === 'dark' ? '#0f0f0e' : '#f3eee4'; });
-}
-syncMeta();
+const todIn = $('#tod'), todT = $('#todT');
+const clock = m => { const H = Math.floor(m / 60) % 24, M = m % 60; return H === 0 && M === 0 ? 'Midnight' : H === 12 && M === 0 ? 'Noon' : `${(H % 12) || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
+let nowPins = () => {};
+const showTod = m => { todIn.value = m; todT.textContent = clock(m); todIn.setAttribute('aria-valuetext', clock(m)); nowPins(m); };
+todIn.addEventListener('input', () => {
+  const m = +todIn.value; TOD.set(m); showTod(m);
+  try { localStorage.setItem('nyc-tod', JSON.stringify({ m, at: Date.now() })); } catch {}
+});
+showTod(TOD.m);
 const bar = $('#bar');
 addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
@@ -673,6 +718,9 @@ for (const p of T.places) {
   pinsEl.appendChild(el);
   pinEls[p.id] = { el, lab: el.querySelector('.lab'), pk: el.querySelector('.peek'), p, w: 0 };
 }
+// the time-of-day slider rings the places we were at around that time (any day)
+nowPins = m => { for (const id in pinEls) pinEls[id].el.classList.toggle('now', pinEls[id].p.t.some(t => Math.abs(t - m) <= 40)); };
+nowPins(TOD.m);
 
 // view: screen = map * S + T
 let S = 1, TX = 0, TY = 0, W = 0, H = 0, fitS = 1, dayFilter = null, selected = null, presenting = false, cur = null, trav = null;

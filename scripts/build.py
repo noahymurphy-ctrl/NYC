@@ -137,11 +137,50 @@ for d in ['.'] + [s[0] for s in SIZES]:
         if f.endswith(('.jpg', '.avif')) and f.split('.')[0] not in keep or (d == 'm' and f.split('.')[0] not in DECK):
             os.remove(os.path.join(folder, f))
 
+# rough time of day each place was visited, in minutes after midnight: photo times where we
+# have them, otherwise spread evenly along that day's route between the known times
+visits = {}
+for day, route in trip['routes'].items():
+    shots = sorted((int(ph['time'][:2]) * 60 + int(ph['time'][3:5]), ph['placeId']) for ph in trip['photos']
+                   if ph['date'] == day and ph.get('placeId') and ph.get('time'))
+    stops = [x for k, x in enumerate(route) if k == 0 or x != route[k - 1]]
+    # match photos to stops keeping both in order, as many as possible (photos at a place that
+    # doesn't fit the route order are skipped); a stop can take several photos
+    P, N = len(shots), len(stops)
+    dp = [[0] * (N + 1) for _ in range(P + 1)]
+    for i in range(1, P + 1):
+        for j in range(1, N + 1):
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j] + 1 if shots[i - 1][1] == stops[j - 1] else 0)
+    times, i, j = [None] * N, P, N
+    while i and j:
+        if shots[i - 1][1] == stops[j - 1] and dp[i][j] == dp[i - 1][j] + 1:
+            times[j - 1] = shots[i - 1][0]; i -= 1   # keeps the earliest photo at that stop
+        elif dp[i][j] == dp[i - 1][j]:
+            i -= 1
+        else:
+            j -= 1
+    known = [k for k, t in enumerate(times) if t is not None]
+    for k in range(len(times)):
+        if times[k] is not None:
+            continue
+        a = max((j for j in known if j < k), default=None)
+        b = min((j for j in known if j > k), default=None)
+        if a is not None and b is not None:
+            times[k] = round(times[a] + (times[b] - times[a]) * (k - a) / (b - a))
+        elif b is not None:
+            times[k] = max(360, times[b] - 45 * (b - k))
+        elif a is not None:
+            times[k] = min(1439, times[a] + 45 * (k - a))
+    for x, t in zip(stops, times):
+        if t is not None:
+            visits.setdefault(x, set()).add(t)
+
 places = []
 for pl in trip['places']:
     x, y = project(pl['lon'], pl['lat'])
     days = [d for d, r in trip['routes'].items() if pl['id'] in r]
-    places.append({k: pl[k] for k in ('id', 'name', 'sub', 'borough')} | {'x': x, 'y': y, 'days': days})
+    places.append({k: pl[k] for k in ('id', 'name', 'sub', 'borough')} | {'x': x, 'y': y, 'days': days,
+                                                                     't': sorted(visits.get(pl['id'], []))})
 
 data = {
     'title': 'New York',
