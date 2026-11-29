@@ -78,6 +78,7 @@ body {
   transition: background .4s var(--ease), color .4s var(--ease);
 }
 img { display: block; max-width: 100%; }
+picture { display: contents; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
@@ -476,7 +477,13 @@ const places = Object.fromEntries(T.places.map(p => [p.id, p]));
 const photos = T.photos.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 const byPlace = {};
 for (const p of photos) (byPlace[p.placeId] ??= []).push(p);
-const img = (id, small) => `img/${small ? 's/' : ''}${id}.jpg`;
+const img = id => `img/${id}.jpg`;
+// thumbnails: AVIF with a JPEG fallback, the browser picks the smallest size that stays sharp
+const SZ = { xs: 360, s: 720, m: 1100 };
+const set = (p, dirs, ext) => dirs.map(d => `img/${d}/${p.id}.${ext} ${Math.round(p.w * Math.min(1, SZ[d] / Math.max(p.w, p.h)))}w`).join(', ');
+const pic = (p, sizes, attrs = '', dirs = ['xs', 's']) =>
+  `<picture><source type="image/avif" srcset="${set(p, dirs, 'avif')}" sizes="${sizes}">` +
+  `<img src="img/${dirs.at(-1)}/${p.id}.jpg" srcset="${set(p, dirs, 'jpg')}" sizes="${sizes}" ${attrs}></picture>`;
 const fmtTime = t => { const [H, M] = t.split(':').map(Number); return `${(H % 12) || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
 const n = x => x.toLocaleString('en-US');
 const stopsOf = d => T.routes[d].filter((x, k, a) => x !== a[k - 1]);
@@ -514,7 +521,7 @@ const deckIds = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764',
 // photo strip: the browser scrolls it natively, so the finger drag runs at the display's full refresh rate
 const strip = $('#strip'), stripN = $('#stripN');
 const stripPhotos = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean);
-strip.innerHTML = stripPhotos.map((p, i) => `<figure data-id="${p.id}"><img src="img/m/${p.id}.jpg" alt="${esc(p.caption)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"><figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption></figure>`).join('');
+strip.innerHTML = stripPhotos.map((p, i) => `<figure data-id="${p.id}">${pic(p, '(max-width: 700px) 84vw, 520px', `alt="${esc(p.caption)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"`, ['m'])}<figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption></figure>`).join('');
 const figs = [...strip.children];
 let stripI = 0;
 const stripIO = new IntersectionObserver(es => es.forEach(e => {
@@ -629,7 +636,7 @@ for (const p of T.places) {
   const ph = byPlace[p.id] || [];
   const el = h('button', { class: 'pin' + (ph.length ? '' : ' note'), 'aria-label': `${p.name}${ph.length ? `, ${ph.length} photo${ph.length > 1 ? 's' : ''}` : ', from the notebook'}` });
   el.innerHTML = `<span class="dot"></span><span class="lab">${esc(p.name)}</span>` +
-    (ph.length ? `<span class="peek"><img src="${img(ph[0].id, 1)}" alt="" loading="lazy" decoding="async">${ph.length > 1 ? `<b>${ph.length}</b>` : ''}</span>` : '');
+    (ph.length ? `<span class="peek">${pic(ph[0], '56px', 'alt="" loading="lazy" decoding="async"')}${ph.length > 1 ? `<b>${ph.length}</b>` : ''}</span>` : '');
   el.addEventListener('click', e => { if (dragged || presenting) return; e.stopPropagation(); stopPlay(); select(p.id, true); });
   pinsEl.appendChild(el);
   pinEls[p.id] = { el, lab: el.querySelector('.lab'), pk: el.querySelector('.peek'), p, w: 0 };
@@ -860,7 +867,7 @@ const renderPanel = () => {
       <div class="meta">${esc(p.borough)}</div>
       <h3>${esc(p.name)}</h3>${p.sub ? `<p class="sub">${esc(p.sub)}</p>` : ''}
       <div class="days">${p.days.map(d => `<span class="tag">${T.days[dayIdx(d)].label}</span>`).join('')}</div>
-      ${ph.length ? `<div class="pgrid">${ph.map(q => `<button data-id="${q.id}" aria-label="${esc(q.caption)}"><img src="${img(q.id, 1)}" alt="${esc(q.caption)}" loading="lazy"></button>`).join('')}</div>`
+      ${ph.length ? `<div class="pgrid">${ph.map(q => `<button data-id="${q.id}" aria-label="${esc(q.caption)}">${pic(q, '(max-width: 900px) 50vw, 175px', `alt="${esc(q.caption)}" loading="lazy"`)}</button>`).join('')}</div>`
         : `<div class="empty-note">No photos here, just a line in the notebook.</div>`}`;
     $('#pBack').onclick = () => { select(null); fitView(); };
     panel.querySelectorAll('.pgrid button').forEach(b => b.onclick = () => openLb(b.dataset.id, ph));
@@ -987,7 +994,7 @@ const stopCard = (d, k, stops, p) => {
   const ph = stops.indexOf(p.id) === k ? (byPlace[p.id] || []).filter(q => q.date === d).slice(0, 3) : [];
   return prep(`<div class="meta">${esc(dayOf(d).label)} · ${k + 1} of ${stops.length}</div>
     <div class="sc-name">${esc(p.name)}</div>${p.sub ? `<div class="sc-sub">${esc(p.sub)}</div>` : ''}
-    ${ph.length ? `<div class="sc-ph">${ph.map(q => `<button data-id="${q.id}" data-p="${p.id}" data-d="${d}" aria-label="${esc(q.caption)}"><img src="${img(q.id, 1)}" alt="${esc(q.caption)}"></button>`).join('')}</div>` : ''}`);
+    ${ph.length ? `<div class="sc-ph">${ph.map(q => `<button data-id="${q.id}" data-p="${p.id}" data-d="${d}" aria-label="${esc(q.caption)}">${pic(q, '(max-width: 500px) 34vw, 168px', `alt="${esc(q.caption)}"`)}</button>`).join('')}</div>` : ''}`);
 };
 const setPaused = v => {
   paused = v; showEl.classList.toggle('paused', v);
@@ -1071,7 +1078,7 @@ T.days.forEach(d => {
       ${entries.length > lim ? `<button class="textbtn more">${entries.length - lim} more from the notebook</button><br>` : ''}
       <button class="textbtn onmap">See ${SHORT[d.date]} on the map →</button>
     </div>
-    <div class="gallery">${ph.map(p => `<figure class="reveal"><button data-id="${p.id}" aria-label="${esc(p.caption)}"><img src="${img(p.id, 1)}" srcset="${img(p.id, 1)} 720w, ${img(p.id)} 1600w" sizes="(max-width: 860px) 50vw, 300px" width="${p.w}" height="${p.h}" alt="${esc(p.caption)}" loading="lazy" decoding="async"></button><figcaption><span>${esc(p.caption)}</span><span class="meta">${fmtTime(p.time)}</span></figcaption></figure>`).join('')}</div>`;
+    <div class="gallery">${ph.map(p => `<figure class="reveal"><button data-id="${p.id}" aria-label="${esc(p.caption)}">${pic(p, '(max-width: 860px) 50vw, 300px', `width="${p.w}" height="${p.h}" alt="${esc(p.caption)}" loading="lazy" decoding="async"`)}</button><figcaption><span>${esc(p.caption)}</span><span class="meta">${fmtTime(p.time)}</span></figcaption></figure>`).join('')}</div>`;
   dayList.appendChild(el);
   const more = el.querySelector('.more');
   if (more) more.onclick = () => { el.querySelector('.notes').innerHTML = entries.map(li).join(''); more.nextElementSibling?.remove(); more.remove(); };

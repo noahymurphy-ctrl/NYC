@@ -2,16 +2,25 @@
 """Builds the NYC trip site's data and images.
 
 Reads  data/trip.json, data/nyc-map.json and data/photos/
-Writes site/data.js, site/img/<id>.jpg (1600px), site/img/s/<id>.jpg (720px)
+Writes site/data.js, site/img/<id>.jpg (1600px, for the photo viewer),
+       site/img/{xs,s,m}/<id>.{avif,jpg} (360/720/1100px thumbnails, AVIF with a JPEG fallback)
        and site/sw.js (offline cache, versioned by content hash)
+
+AVIF quality is picked per photo: the lowest setting whose SSIMULACRA2 score (against the
+resized original) beats the JPEG it replaces by 2 points, so the AVIF always looks at least
+as good. Choices are cached in data/avif-quality.json; only new or changed photos are re-tuned
+(needs `pip install ssimulacra2`).
 
 Only photos marked "featured" in trip.json are published.
 Run: python3 scripts/build.py
 """
 import hashlib
+import io
 import json
 import os
 import shutil
+import tempfile
+from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image
 
@@ -28,34 +37,79 @@ def project(lon, lat):
     return round((lon - lon0) * geo['cos'] * geo['k'], 1), round((lat1 - lat) * geo['k'], 1)
 
 
-os.makedirs(os.path.join(OUT, 'img', 's'), exist_ok=True)
-# photos in the hero stack get a lighter 1100px copy so the first screen decodes fast
+# (folder, longest side, JPEG fallback quality); m is only made for the opening photo strip
+SIZES = [('xs', 360, 72), ('s', 720, 74), ('m', 1100, 80)]
 DECK = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750']
+QFILE = os.path.join(SRC, 'avif-quality.json')
+
+
+def s2(ref_png, data):
+    from ssimulacra2 import compute_ssimulacra2
+    with tempfile.NamedTemporaryFile(suffix='.png') as t:
+        Image.open(io.BytesIO(data)).convert('RGB').save(t.name)
+        return compute_ssimulacra2(ref_png, t.name)
+
+
+def avif(im, q):
+    b = io.BytesIO(); im.save(b, 'AVIF', quality=q, speed=4); return b.getvalue()
+
+
+def tune(im, jpg):
+    """Lowest AVIF quality that scores 2+ points above the JPEG fallback."""
+    with tempfile.NamedTemporaryFile(suffix='.png') as ref:
+        im.save(ref.name)
+        goal = s2(ref.name, jpg) + 2
+        lo, hi = 30, 92
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if s2(ref.name, avif(im, mid)) >= goal: hi = mid
+            else: lo = mid + 1
+        return lo
+
+
+def make(job):
+    pid, src, digest, known = job
+    out = {}
+    base = Image.open(src).convert('RGB')
+    for d, w, jq in SIZES:
+        if d == 'm' and pid not in DECK:
+            continue
+        im = base.copy(); im.thumbnail((w, w), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=jq, optimize=True, progressive=True); jpg = b.getvalue()
+        key = f'{pid}/{d}/{digest}'
+        q = known.get(key) or tune(im, jpg)
+        out[key] = q
+        open(os.path.join(OUT, 'img', d, f'{pid}.jpg'), 'wb').write(jpg)
+        open(os.path.join(OUT, 'img', d, f'{pid}.avif'), 'wb').write(avif(im, q))
+    return out
+
+
+for d, _, _ in SIZES:
+    os.makedirs(os.path.join(OUT, 'img', d), exist_ok=True)
+known = json.load(open(QFILE)) if os.path.exists(QFILE) else {}
 keep = set()
-photos = []
+photos, jobs = [], []
 for p in trip['photos']:
     if not p.get('featured'):
         continue
     src = os.path.join(SRC, p['file'])
-    big = os.path.join(OUT, 'img', f"{p['id']}.jpg")
-    small = os.path.join(OUT, 'img', 's', f"{p['id']}.jpg")
-    shutil.copyfile(src, big)
-    im = Image.open(src)
-    im.thumbnail((720, 720), Image.LANCZOS)
-    im.save(small, quality=74, optimize=True, progressive=True)
-    if p['id'] in DECK:
-        mid = Image.open(src); mid.thumbnail((1100, 1100), Image.LANCZOS)
-        os.makedirs(os.path.join(OUT, 'img', 'm'), exist_ok=True)
-        mid.save(os.path.join(OUT, 'img', 'm', f"{p['id']}.jpg"), quality=80, optimize=True, progressive=True)
-    keep.add(f"{p['id']}.jpg")
+    shutil.copyfile(src, os.path.join(OUT, 'img', f"{p['id']}.jpg"))
+    jobs.append((p['id'], src, hashlib.sha256(open(src, 'rb').read()).hexdigest()[:12], known))
+    keep.add(p['id'])
     photos.append({k: p[k] for k in ('id', 'date', 'time', 'place', 'caption', 'w', 'h', 'placeId')
                    if k in p} | ({'exif': p['exif']} if p.get('exif') else {}))
+quality = {}
+with ProcessPoolExecutor() as ex:
+    for r in ex.map(make, jobs):
+        quality |= r
+json.dump(dict(sorted(quality.items())), open(QFILE, 'w'), indent=0)
 
 # drop images that are no longer featured
-for d in (os.path.join(OUT, 'img'), os.path.join(OUT, 'img', 's')):
-    for f in os.listdir(d):
-        if f.endswith('.jpg') and f not in keep:
-            os.remove(os.path.join(d, f))
+for d in ['.'] + [s[0] for s in SIZES]:
+    folder = os.path.join(OUT, 'img', d)
+    for f in os.listdir(folder):
+        if f.endswith(('.jpg', '.avif')) and f.split('.')[0] not in keep or (d == 'm' and f.split('.')[0] not in DECK):
+            os.remove(os.path.join(folder, f))
 
 places = []
 for pl in trip['places']:
@@ -88,7 +142,7 @@ print(f'{len(photos)} photos, {len(places)} places -> site/')
 
 # service worker: precache the app shell + small images, cache big ones as they're viewed
 shell = ['./', 'index.html', 'data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png']
-small = [f'img/s/{p["id"]}.jpg' for p in photos]
+small = [f'img/s/{p["id"]}.avif' for p in photos] + [f'img/xs/{p["id"]}.avif' for p in photos]
 h = hashlib.sha256()
 for f in shell[1:] + small + [f'img/{p["id"]}.jpg' for p in photos]:
     h.update(open(os.path.join(OUT, f), 'rb').read())
