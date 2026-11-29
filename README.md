@@ -65,8 +65,9 @@ python3 scripts/build.py          # site/data.js, resized images, offline cache 
 node scripts/make-icons.mjs       # app icons            (needs Playwright)
 node scripts/make-og.mjs          # link preview card    (needs Playwright)
 node scripts/make-readme.mjs      # the images on this page
+python3 scripts/make-hdr.py originals.tsv   # HDR gain maps from the iPhone originals (not in the repo)
 ```
 
-Pushing to `main` deploys to GitHub Pages. Photos are resized and have their location data removed.
+Pushing to `main` deploys to GitHub Pages. Photos are resized and have their location data removed. Photos shot in HDR are published as Ultra HDR JPEGs: the normal picture everywhere, with brighter highlights on HDR screens.
 
 </details>

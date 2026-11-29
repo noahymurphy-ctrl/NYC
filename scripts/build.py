@@ -4,7 +4,8 @@
 Reads  data/trip.json, data/nyc-map.json and data/photos/
 Writes site/data.js, site/img/<id>.jpg (1600px, for the photo viewer),
        site/img/{xs,s,m}/<id>.{avif,jpg} (360/720/1100px thumbnails, AVIF with a JPEG fallback)
-       and site/sw.js (offline cache, versioned by content hash)
+       and site/sw.js (offline cache, versioned by content hash).
+       Photos listed in data/hdr/hdr.json get an HDR gain map (Ultra HDR JPEG), see scripts/make-hdr.py.
 
 AVIF quality is picked per photo: the lowest setting whose SSIMULACRA2 score (against the
 resized original) beats the JPEG it replaces by 2 points, so the AVIF always looks at least
@@ -18,11 +19,12 @@ import hashlib
 import io
 import json
 import os
-import shutil
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image
+
+import ultrahdr  # noqa: E402  (scripts/ultrahdr.py)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data')
@@ -41,6 +43,16 @@ def project(lon, lat):
 SIZES = [('xs', 360, 72), ('s', 720, 74), ('m', 1100, 80)]
 DECK = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750']
 QFILE = os.path.join(SRC, 'avif-quality.json')
+# photos with an HDR gain map (made by scripts/make-hdr.py) are published as Ultra HDR JPEGs:
+# the same SDR picture everywhere, brighter highlights on HDR screens
+HDR = json.load(open(os.path.join(SRC, 'hdr', 'hdr.json')))
+
+
+def with_hdr(pid, jpg, size):
+    if pid not in HDR:
+        return jpg
+    gm = Image.open(os.path.join(SRC, 'hdr', f'{pid}.png')).resize((size[0] // 2, size[1] // 2), Image.BOX)
+    return ultrahdr.attach(jpg, gm, HDR[pid])
 
 
 def s2(ref_png, data):
@@ -79,7 +91,7 @@ def make(job):
         key = f'{pid}/{d}/{digest}'
         q = known.get(key) or tune(im, jpg)
         out[key] = q
-        open(os.path.join(OUT, 'img', d, f'{pid}.jpg'), 'wb').write(jpg)
+        open(os.path.join(OUT, 'img', d, f'{pid}.jpg'), 'wb').write(with_hdr(pid, jpg, im.size) if d == 'm' else jpg)
         open(os.path.join(OUT, 'img', d, f'{pid}.avif'), 'wb').write(avif(im, q))
     return out
 
@@ -93,11 +105,12 @@ for p in trip['photos']:
     if not p.get('featured'):
         continue
     src = os.path.join(SRC, p['file'])
-    shutil.copyfile(src, os.path.join(OUT, 'img', f"{p['id']}.jpg"))
+    full = open(src, 'rb').read()
+    open(os.path.join(OUT, 'img', f"{p['id']}.jpg"), 'wb').write(with_hdr(p['id'], full, Image.open(src).size))
     jobs.append((p['id'], src, hashlib.sha256(open(src, 'rb').read()).hexdigest()[:12], known))
     keep.add(p['id'])
     photos.append({k: p[k] for k in ('id', 'date', 'time', 'place', 'caption', 'w', 'h', 'placeId')
-                   if k in p} | ({'exif': p['exif']} if p.get('exif') else {}))
+                   if k in p} | ({'exif': p['exif']} if p.get('exif') else {}) | ({'hdr': 1} if p['id'] in HDR else {}))
 quality = {}
 with ProcessPoolExecutor() as ex:
     for r in ex.map(make, jobs):

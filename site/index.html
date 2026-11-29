@@ -521,7 +521,7 @@ const deckIds = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764',
 // photo strip: the browser scrolls it natively, so the finger drag runs at the display's full refresh rate
 const strip = $('#strip'), stripN = $('#stripN');
 const stripPhotos = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean);
-strip.innerHTML = stripPhotos.map((p, i) => `<figure data-id="${p.id}">${pic(p, '(max-width: 700px) 84vw, 520px', `alt="${esc(p.caption)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"`, ['m'])}<figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption></figure>`).join('');
+strip.innerHTML = stripPhotos.map((p, i) => `<figure data-id="${p.id}">${(a => p.hdr ? `<img src="img/m/${p.id}.jpg" ${a}>` : pic(p, '(max-width: 700px) 84vw, 520px', a, ['m']))(`alt="${esc(p.caption)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"`)}<figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption></figure>`).join('');
 const figs = [...strip.children];
 let stripI = 0;
 const stripIO = new IntersectionObserver(es => es.forEach(e => {
