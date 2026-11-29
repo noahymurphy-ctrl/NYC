@@ -348,44 +348,24 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
 @media (max-width: 640px) { .lb-stage img { inset: 0 8px; max-width: calc(100% - 16px); } .lb-nav { display: none; } }
 
 /* ---------- the trip in color ---------- */
-.extra-sec { padding: clamp(56px, 8vw, 110px) 0 0; }
+.extra-sec { padding: 8px 0 clamp(56px, 8vw, 96px); }
+.tones-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.tones-head h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -.02em; line-height: 1; }
 .tones-wrap { position: relative; }
-.tones { display: flex; height: clamp(150px, 22vw, 240px); border-radius: 14px; overflow: hidden; touch-action: pan-y; cursor: pointer;
+.tones { display: flex; height: clamp(56px, 7vw, 80px); border-radius: 10px; overflow: hidden; touch-action: pan-y; cursor: pointer;
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .tones i { flex: 1 1 0; min-width: 0; }
-.tones-cur { position: absolute; top: -6px; height: calc(clamp(150px, 22vw, 240px) + 12px); width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px;
+.tones-cur { position: absolute; top: -5px; height: calc(clamp(56px, 7vw, 80px) + 10px); width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px;
   opacity: 0; transition: opacity .2s; pointer-events: none; will-change: transform; }
-.tone-peek { position: absolute; left: 0; bottom: calc(100% + 14px); width: 136px; background: var(--paper); padding: 6px 6px 9px; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 34px rgba(0,0,0,.2); pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; z-index: 3; }
+.tone-peek { position: absolute; left: 0; bottom: calc(100% + 10px); width: 136px; background: var(--paper); padding: 6px 6px 9px; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 34px rgba(0,0,0,.2); pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; z-index: 3; }
 .tones-wrap.on .tone-peek, .tones-wrap.on .tones-cur { opacity: 1; }
 .tone-peek .ph { aspect-ratio: 4 / 5; border-radius: 9px; overflow: hidden; background: var(--paper-2); }
 .tone-peek .meta { margin: 2px 2px 0; }
 .tone-peek img { width: 100%; height: 100%; object-fit: cover; }
 .tone-peek .cap { margin: 8px 2px 0; font-size: 13px; line-height: 1.3; }
-.tone-days { display: flex; margin-top: 12px; }
+.tone-days { display: flex; margin-top: 8px; }
 .tone-days span { min-width: 0; border-left: 1px solid var(--line-2); padding-left: 6px; overflow: hidden; white-space: nowrap; }
 
-/* ---------- the receipt ---------- */
-.rc-stage { display: grid; justify-items: center; padding-top: 8px; }
-.rc-slot { width: min(400px, 100%); height: 14px; border-radius: 7px; background: var(--ink); position: relative; z-index: 2; }
-.rc-clip { width: min(360px, calc(100% - 24px)); overflow: hidden; margin-top: -7px; padding: 0 14px 28px; box-sizing: content-box; }
-.rc { --z: 7px; background: #fffdf8; color: #141413; padding: 34px 26px calc(30px + var(--z)); font-size: 12.5px; line-height: 1.55; letter-spacing: .05em;
-  text-transform: uppercase; font-variant-numeric: tabular-nums; filter: drop-shadow(0 10px 18px rgba(0,0,0,.12));
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
-          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
-  transform: translateY(-101%); will-change: transform; }
-.rc.done { transform: none; will-change: auto; }
-.rc .c { text-align: center; }
-.rc .ttl { font-family: var(--serif); text-transform: none; letter-spacing: -.02em; font-size: 34px; line-height: 1; margin-bottom: 6px; }
-.rc hr { border: 0; border-top: 1.5px dashed rgba(20,20,19,.4); margin: 14px 0; }
-.rc .r { display: flex; gap: 8px; }
-.rc .r .q { width: 2.2ch; flex: none; }
-.rc .r .l { flex: 1; min-width: 0; }
-.rc .r .a { flex: none; text-align: right; }
-.rc .s { color: rgba(20,20,19,.55); padding-left: calc(2.2ch + 8px); margin-top: -2px; font-size: 11px; }
-.rc .tot { font-size: 16px; font-weight: 600; }
-.rc .bc { display: block; width: 100%; height: 46px; margin: 18px 0 6px; }
-.rc-again { margin-top: 4px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); }
-.rc-again:hover { color: var(--ink); border-color: var(--ink-3); }
 
 @media (display-mode: standalone) {
   html, body { overscroll-behavior-y: none; }
@@ -484,10 +464,7 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
   </section>
   <section class="extra-sec" id="color">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>The trip in color</h2>
-        <p>Every photo as a stripe of its own colors, in order. Drag along it, or tap a stripe to open the photo.</p>
-      </div>
+      <div class="tones-head reveal"><h3>The trip in color</h3><span class="meta">Drag along it · tap to open</span></div>
       <div class="tones-wrap reveal" id="tonesWrap">
         <div class="tones" id="tones" role="list" aria-label="Photos as color stripes"></div>
         <div class="tones-cur" id="tonesCur"></div>
@@ -497,19 +474,6 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
     </div>
   </section>
 
-  <section class="extra-sec days-sec" id="receipt">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>The receipt</h2>
-        <p>Everything the week came to, itemized from the notebook.</p>
-      </div>
-      <div class="rc-stage">
-        <div class="rc-slot"></div>
-        <div class="rc-clip"><div class="rc" id="rc" aria-label="Trip receipt"></div></div>
-        <button class="rc-again meta" id="rcAgain">Print again</button>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -1184,36 +1148,6 @@ $('#foot').textContent = `${n(T.totals.steps)} steps · ${T.places.length} place
   bar.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') hide(moved ? 1400 : 0); if (!moved) openLb(photos[idx].id); });
 }
 
-/* ---------- the receipt ---------- */
-{
-  const rc = $('#rc'), R = (q, l, a = '') => `<div class="r"><span class="q">${q}</span><span class="l">${esc(l)}</span><span class="a">${a}</span></div>`;
-  let seed = T.totals.steps; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  let x = 0, bars = '';
-  while (x < 300) { const w = 1 + Math.floor(rnd() * 3.2); if (rnd() > .38) bars += `<rect x="${x}" width="${w}" height="46"/>`; x += w + 1 + Math.floor(rnd() * 2); }
-  rc.innerHTML = `
-    <div class="c"><div class="ttl">New York</div>Thanksgiving week<br>Nov 24 – 28, 2026 · party of 4</div>
-    <hr>
-    ${R('', 'Day', 'Steps')}
-    ${T.days.map(d => R('', `${SHORT[d.date]} ${d.title.split(',')[0]}`, n(d.steps))).join('')}
-    <hr>
-    ${T.receipt.map(([q, l, s]) => R(q, l, s === '$1.00' ? s : '') + (s && s !== '$1.00' ? `<div class="s">${esc(s)}</div>` : '')).join('')}
-    <hr>
-    ${R('', 'Places', T.places.length)}${R('', 'Photos', photos.length)}${R('', 'Notebook pages', 7)}
-    <div class="r tot" style="margin-top:8px"><span class="l">Total steps</span><span class="a">${n(T.totals.steps)}</span></div>
-    ${R('', 'Paid with', 'Sore feet')}
-    <hr>
-    <svg class="bc" viewBox="0 0 ${x} 46" preserveAspectRatio="none" fill="#141413" aria-hidden="true">${bars}</svg>
-    <div class="c">${String(T.totals.steps).split('').join(' ')}<br><br>Thank you for visiting<br>Come again</div>`;
-  let anim = null;
-  const print = () => {
-    anim?.cancel(); rc.classList.remove('done');
-    if (reduce) { rc.classList.add('done'); return; }
-    anim = rc.animate([{ transform: 'translateY(-101%)' }, { transform: 'none' }], { duration: 2600, easing: 'cubic-bezier(.35,.1,.25,1)', fill: 'forwards' });
-    anim.finished.then(() => { rc.classList.add('done'); anim.cancel(); anim = null; }, () => {});
-  };
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); print(); } }, { rootMargin: '0px 0px -25% 0px' }).observe($('.rc-slot'));
-  $('#rcAgain').onclick = print;
-}
 
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => {

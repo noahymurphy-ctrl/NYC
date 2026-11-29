@@ -151,7 +151,6 @@ data = {
              | ({'stepsNote': d['steps_note']} if d.get('steps_note') else {}) for d in trip['days']],
     'places': places,
     'routes': trip['routes'],
-    'receipt': trip.get('receipt', []),
     'photos': photos,
     'map': {'w': geo['w'], 'h': geo['h'], 'boroughs': geo['boroughs'],
             'labels': [
