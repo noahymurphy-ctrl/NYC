@@ -958,8 +958,7 @@ const travel = (a, b, sEnd, tok) => {
   path.style.strokeDasharray = '1 1'; path.style.strokeDashoffset = '1';
   trailG.appendChild(path);
   const draw = path.animate(dash, { duration: reduce ? 1 : dur, easing: 'linear', fill: 'forwards' });
-  trav = b;
-  return Promise.all([leg(cams, dur, tok, dot), runAnims([draw], tok)]).then(r => r[0] && r[1]);
+  return Promise.all([leg(cams, dur, tok), runAnims([draw], tok)]).then(r => r[0] && r[1]);
 };
 // the card: build the next layer early so its photos are decoded before it shows
 const prep = html => {
@@ -1015,7 +1014,7 @@ const startShow = async () => {
     let prev = null;
     for (let k = 0; k < stops.length; k++) {
       const p = places[stops[k]], next = stopCard(d, k, stops, p);
-      if (!prev) { if (!await glide({ x: p.x, y: p.y, s: zStop }, 1400, tok)) return; trav = { x: p.x, y: p.y }; traveler.style.opacity = 1; render(); }
+      if (!prev) { if (!await glide({ x: p.x, y: p.y, s: zStop }, 1400, tok)) return; render(); }
       else { showCard.classList.add('moving'); const ok = await travel(prev, p, zStop, tok); showCard.classList.remove('moving'); if (!ok) return; }
       cur = p.id; pinEls[p.id].el.classList.remove('ahead'); render();
       showBar.style.width = (++done / total * 100) + '%';
