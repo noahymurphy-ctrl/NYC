@@ -1,23 +1,72 @@
-# New York, November 2026
+<a href="https://noahymurphy-ctrl.github.io/NYC/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.jpg">
+    <img alt="New York, November 24–28, 2026" src=".github/readme/banner-light.jpg" width="100%">
+  </picture>
+</a>
 
-A photo journal of a five-day trip to New York (Nov 24–28, 2026), rebuilt from a pocket notebook.
+<p align="center">
+  <a href="https://noahymurphy-ctrl.github.io/NYC/"><b>Open the journal →</b></a>
+  &nbsp;·&nbsp; 5 days &nbsp;·&nbsp; 34 places &nbsp;·&nbsp; 107,058 steps &nbsp;·&nbsp; 1 pocket notebook
+</p>
 
-**Live:** https://noahymurphy-ctrl.github.io/NYC/
+<br>
 
-- Opening photo strip that scrolls natively (full refresh rate on ProMotion), tap to open
-- Black-and-white map of the five boroughs: a dot for every place, names and photos appear as you zoom, tap a dot for its photos, filter by day, or play the whole trip full screen
-- Day by day: the notebook, transcribed, with the best photos from each day
-- Photo viewer with swipe, light/dark mode, installable (Add to Home Screen) and works offline
+A photo journal of Thanksgiving week in New York, rebuilt page by page from a notebook kept on the trip. It's a small, fast website that works on a phone or a Mac and can be installed to the home screen.
 
-## Layout
-- `site/` — the published website (static, no build step to serve it)
-- `data/` — notebook transcription (`INDEX.md`, `trip.json`), notebook page photos, all kept trip photos (resized, location stripped), map outlines
-- `scripts/` — tools that regenerate `site/` from `data/`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/map-dark.jpg">
+  <img alt="Black-and-white map of Manhattan and Queens with a dot for every place visited" src=".github/readme/map-light.jpg" width="100%">
+</picture>
 
-## Updating
+## Inside
+
+| | |
+|---|---|
+| **Photo strip** | The opening photos glide past at the screen's full refresh rate. Tap one to open it. |
+| **The map** | Black and white, with a dot for every stop. Zoom in for names and photos, or pick a day. |
+| **Play the trip** | The map flies from stop to stop and draws each day's route as it goes. |
+| **Day by day** | The notebook, transcribed, next to the best photos from each day. |
+| **Anywhere** | Light and dark mode, swipe-through photo viewer, works offline. |
+
+## The days
+
+| | | Steps |
+|---|---|--:|
+| Tue 24 | Arrival | 22,093 |
+| Wed 25 | Split up, then regroup | 32,454 |
+| Thu 26 | Thanksgiving | 12,957 |
+| Fri 27 | Queens, Downtown and Brooklyn | 27,717 |
+| Sat 28 | Pancakes, a walk on the water, and home | 11,837 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/photos-1-dark.jpg">
+  <img alt="Train in a hurry · Grasses, autumn trees and Jersey City · Brick and rain" src=".github/readme/photos-1-light.jpg" width="100%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/photos-2-dark.jpg">
+  <img alt="Williamsburg Bridge in silhouette · Platform pigeon · The gantry and Midtown" src=".github/readme/photos-2-light.jpg" width="100%">
+</picture>
+
+<details>
+<summary><b>How it's built</b></summary>
+<br>
+
+Plain HTML, CSS and JavaScript with no framework. The site is generated from the notebook data by a short Python script.
+
 ```
-python3 scripts/build.py        # rebuild site/data.js, images and the offline cache list from data/
-node scripts/make-icons.mjs     # app icons (needs Playwright)
-node scripts/make-og.mjs        # link preview card (needs Playwright)
+site/      the published website (served as-is by GitHub Pages)
+data/      notebook transcription (INDEX.md, trip.json), notebook pages, trip photos, map outlines
+scripts/   tools that rebuild site/ from data/
 ```
-Pushing to `main` deploys to GitHub Pages.
+
+```sh
+python3 scripts/build.py          # site/data.js, resized images, offline cache list
+node scripts/make-icons.mjs       # app icons            (needs Playwright)
+node scripts/make-og.mjs          # link preview card    (needs Playwright)
+node scripts/make-readme.mjs      # the images on this page
+```
+
+Pushing to `main` deploys to GitHub Pages. Photos are resized and have their location data removed.
+
+</details>
