@@ -29,6 +29,10 @@
           "type": "travel"
         },
         {
+          "text": "Trader Joe's snack run",
+          "type": "shop"
+        },
+        {
           "text": "Uniqlo",
           "type": "shop"
         },
@@ -63,10 +67,6 @@
         {
           "text": "Gelato",
           "type": "food"
-        },
-        {
-          "text": "Trader Joe's snack run",
-          "type": "shop"
         }
       ]
     },
@@ -794,7 +794,7 @@
       "id": "0928",
       "file": "photos/0928.jpg",
       "date": "2026-11-24",
-      "time": "21:30",
+      "time": "14:30",
       "place": "Home base",
       "caption": "Trader Joe’s snack haul",
       "w": 1200,

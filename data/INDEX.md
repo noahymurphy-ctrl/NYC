@@ -14,6 +14,7 @@ Readings marked **[?]** are uncertain handwriting — please confirm.
 
 - Fly in to JFK
 - AirTrain
+- T.J. (Trader Joe's) snack run — first stop after the AirTrain
 - Uniqlo
 - Muji
 - Bryant Park
@@ -22,7 +23,6 @@ Readings marked **[?]** are uncertain handwriting — please confirm.
 - Taiwan food — scallion pancake, beef stew
 - Long Island City park skyline
 - Gelato
-- T.J. (Trader Joe's) snack run
 
 ## Wednesday, Nov 25 — Split up, then regroup · *32,454 steps*
 *Source: `01-tue-wed.jpg`, `02-wed-map.jpg`, `03-wed-thu-recipe.jpg`*
