@@ -48,6 +48,19 @@ QFILE = os.path.join(SRC, 'avif-quality.json')
 HDR = json.load(open(os.path.join(SRC, 'hdr', 'hdr.json')))
 
 
+def tones(path):
+    """Two colours per photo (top and bottom half) for the 'trip in colour' strip: the biggest
+    colour cluster in each half, nudged towards more saturated clusters so it isn't just grey."""
+    im = Image.open(path).convert('RGB').resize((48, 64))
+    out = []
+    for half in (im.crop((0, 0, 48, 32)), im.crop((0, 32, 48, 64))):
+        q = half.quantize(5, method=Image.Quantize.MEDIANCUT)
+        pal = q.getpalette()
+        best = max(q.getcolors(), key=lambda c: c[0] * (0.35 + (max(pal[c[1] * 3:c[1] * 3 + 3]) - min(pal[c[1] * 3:c[1] * 3 + 3])) / 255))
+        out.append('%02x%02x%02x' % tuple(pal[best[1] * 3:best[1] * 3 + 3]))
+    return out
+
+
 def with_hdr(pid, jpg, size):
     if pid not in HDR:
         return jpg
@@ -110,7 +123,7 @@ for p in trip['photos']:
     jobs.append((p['id'], src, hashlib.sha256(open(src, 'rb').read()).hexdigest()[:12], known))
     keep.add(p['id'])
     photos.append({k: p[k] for k in ('id', 'date', 'time', 'place', 'caption', 'w', 'h', 'placeId')
-                   if k in p} | ({'exif': p['exif']} if p.get('exif') else {}) | ({'hdr': 1} if p['id'] in HDR else {}))
+                   if k in p} | ({'exif': p['exif']} if p.get('exif') else {}) | ({'hdr': 1} if p['id'] in HDR else {}) | {'c': tones(src)})
 quality = {}
 with ProcessPoolExecutor() as ex:
     for r in ex.map(make, jobs):
@@ -138,6 +151,7 @@ data = {
              | ({'stepsNote': d['steps_note']} if d.get('steps_note') else {}) for d in trip['days']],
     'places': places,
     'routes': trip['routes'],
+    'receipt': trip.get('receipt', []),
     'photos': photos,
     'map': {'w': geo['w'], 'h': geo['h'], 'boroughs': geo['boroughs'],
             'labels': [
