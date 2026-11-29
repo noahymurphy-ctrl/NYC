@@ -215,7 +215,7 @@ section { scroll-margin-top: 60px; }
 .play { height: 34px; padding: 0 14px 0 11px; border-radius: 999px; background: var(--ink); color: var(--land); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
 .play svg { width: 12px; height: 12px; }
 .pin.ahead { opacity: .28; }
-.trail path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.trail path { fill: none; stroke: var(--ink); stroke-linecap: round; }
 
 /* ---------- presentation (Play the trip) ---------- */
 .map-card.presenting { position: fixed; inset: 0; z-index: 70; border-radius: 0; box-shadow: none; grid-template-columns: 1fr; grid-template-rows: 1fr; animation: present-in .5s var(--ease); }
@@ -616,6 +616,7 @@ DAYS.forEach((d, i) => {
   $('#routes').appendChild(p); routeEls[d] = p;
 });
 
+const trailG = document.createElementNS(NS, 'g'); trailG.setAttribute('class', 'trail'); vp.appendChild(trailG);
 const labelEls = T.map.labels.filter(l => !l.water).map(l => {
   const e = h('div', { class: 'blabel' }, esc(l.t)); labelsEl.appendChild(e); return { e, x: l.x[0], y: l.x[1] };
 });
@@ -666,6 +667,7 @@ const layout = () => {
   for (const p of T.places) { const st = pinEls[p.id].el.style; st.left = (p.x * S0 + P).toFixed(1) + 'px'; st.top = (p.y * S0 + P).toFixed(1) + 'px'; st.scale = ''; }
   for (const l of labelEls) { l.e.style.left = (l.x * S0 + P).toFixed(1) + 'px'; l.e.style.top = (l.y * S0 + P).toFixed(1) + 'px'; l.e.style.scale = ''; }
   traveler.style.scale = '';
+  for (const t of trailG.children) t.style.strokeWidth = (2 / S0).toFixed(4);
   scroller.scrollLeft = P - TX; scroller.scrollTop = P - TY;
   TX = P - scroller.scrollLeft; TY = P - scroller.scrollTop;
   liveOn = false; render();
@@ -884,24 +886,19 @@ const select = (id, fly) => {
 
 // play the trip: a full-screen tour, camera glides stop to stop, one card crossfades
 const showEl = $('#show'), showCard = $('#showCard'), showBar = $('#showBar'), pauseBtn = $('#showPause'), playBtn = $('#play');
-const trailG = document.createElementNS(NS, 'g'); trailG.setAttribute('class', 'trail'); vp.appendChild(trailG);
+
 const PAUSE_I = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="1.5" width="2.5" height="9" rx=".8"/><rect x="7" y="1.5" width="2.5" height="9" rx=".8"/></svg>';
 const PLAY_I = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9L10.5 6z"/></svg>';
 let playToken = 0, paused = false;
-// time only moves while not paused; resolves false if the tour was closed
-const tween = (dur, fn, tok, motion = true) => new Promise(res => {
-  if (reduce && motion) dur = 1;
-  let el = 0, last = performance.now();
-  const step = t => {
-    if (tok !== playToken) return res(false);
-    if (!paused) el += Math.min(48, t - last);
-    last = t;
-    const k = Math.min(1, el / dur); fn(k);
-    if (k < 1) requestAnimationFrame(step); else res(true);
-  };
-  requestAnimationFrame(step);
-});
-const hold = (ms, tok) => tween(ms, () => {}, tok, false);
+// Every move in the tour (camera, moving dot, route drawing, pauses) is a Web Animation the browser
+// runs on its own, so it plays at the display's full refresh rate; pausing freezes them all at once.
+const tourAnims = new Set();
+let legAnims = [];
+const runAnims = (list, tok) => {
+  list.forEach(x => { tourAnims.add(x); if (paused) x.pause(); });
+  return Promise.all(list.map(x => x.finished)).then(() => tok === playToken, () => false);
+};
+const hold = (ms, tok) => { const x = new Animation(new KeyframeEffect(null, [], reduce ? 1 : ms), document.timeline); x.play(); return runAnims([x], tok); };
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const easeS = k => (1 - Math.cos(Math.PI * k)) / 2;
 // aim the camera at the open part of the screen: above the card on phones, beside it on wider screens
@@ -909,24 +906,60 @@ const wide = () => W >= 720;
 const cardSpace = () => Math.min(H * .44, 340);
 const focusPt = () => wide() ? { x: (440 + W) / 2, y: H / 2 + 10 } : { x: W / 2, y: (76 + H - cardSpace()) / 2 };
 const viewArea = () => wide() ? { w: W - 520, h: H - 160 } : { w: W - 56, h: H - 120 - cardSpace() };
-const setCam = (x, y, s) => { const f = focusPt(); S = s; TX = f.x - x * s; TY = f.y - y * s; live(); };
 const camNow = () => { const f = focusPt(); return { x: (f.x - TX) / S, y: (f.y - TY) / S, s: S }; };
 const fitIds = ids => { const b = bounds(ids), v = viewArea(); return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: Math.min(v.w / Math.max(b[2] - b[0], 30), v.h / Math.max(b[3] - b[1], 30)) * .92 }; };
-const glide = (to, dur, tok) => { const a = camNow(); return tween(dur, k => { const e = ease(k); setCam(a.x + (to.x - a.x) * e, a.y + (to.y - a.y) * e, a.s * Math.pow(to.s / a.s, e)); }, tok); };
+// one camera leg: samples of {x, y, s} (map point at the focus, and scale), optional moving dot path
+const leg = (samples, dur, tok, dot) => {
+  if (reduce) dur = 1;
+  const f = focusPt(), last = samples[samples.length - 1];
+  // lay the map out at the sharpest scale this leg reaches, so the transform only ever shrinks it
+  const sMax = Math.max(...samples.map(c => c.s)), c0 = samples[0];
+  legAnims.forEach(x => x.cancel()); legAnims = [];
+  S = sMax; TX = f.x - c0.x * sMax; TY = f.y - c0.y * sMax; layout();
+  const sx = scroller.scrollLeft, sy = scroller.scrollTop;
+  const wk = [], pk = [], tk = [];
+  samples.forEach((c, i) => {
+    const k = c.s / S0, tx = f.x - c.x * c.s, ty = f.y - c.y * c.s;
+    wk.push({ transform: `translate3d(${(tx + sx - k * P).toFixed(2)}px,${(ty + sy - k * P).toFixed(2)}px,0) scale(${k.toFixed(5)})` });
+    pk.push({ scale: (1 / k).toFixed(5) });
+    if (dot) tk.push({ transform: `translate3d(${(dot[i].x * S0 + P).toFixed(1)}px,${(dot[i].y * S0 + P).toFixed(1)}px,0)`, scale: (1 / k).toFixed(5) });
+  });
+  const opt = { duration: dur, easing: 'linear', fill: 'both' };
+  const list = [world.animate(wk, opt), ...scaleEls().filter(e => !(dot && e === traveler)).map(e => e.animate(pk, opt))];
+  if (dot) list.push(traveler.animate(tk, opt));
+  legAnims = list;
+  S = last.s; TX = f.x - last.x * last.s; TY = f.y - last.y * last.s;
+  return runAnims(list, tok).then(ok => { if (ok) render(); return ok; });
+};
+const glide = (to, dur, tok) => {
+  const a = camNow(), N = Math.max(12, Math.round(dur / 40)), out = [];
+  for (let i = 0; i <= N; i++) { const e = ease(i / N); out.push({ x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e, s: a.s * Math.pow(to.s / a.s, e) }); }
+  return leg(out, dur, tok);
+};
 const segCtrl = (a, b) => ({ x: (a.x + b.x) / 2 - (b.y - a.y) * .14, y: (a.y + b.y) / 2 + (b.x - a.x) * .14 });
 const travel = (a, b, sEnd, tok) => {
   const c = segCtrl(a, b), len = Math.hypot(b.x - a.x, b.y - a.y), v = viewArea();
   const s0 = S, sMid = Math.min(s0, sEnd, Math.min(v.w, v.h) * .75 / Math.max(len, 1));
   const dip = Math.min(0, Math.log(sMid) - (Math.log(s0) + Math.log(sEnd)) / 2);
   const dur = Math.max(1200, Math.min(2800, 900 + len * Math.sqrt(s0 * sEnd) * .8));
-  const path = document.createElementNS(NS, 'path'); trailG.appendChild(path);
-  return tween(dur, k => {
-    const e = easeS(k), u = 1 - e;
-    const pt = { x: u * u * a.x + 2 * u * e * c.x + e * e * b.x, y: u * u * a.y + 2 * u * e * c.y + e * e * b.y };
-    path.setAttribute('d', `M${a.x},${a.y}Q${a.x + (c.x - a.x) * e},${a.y + (c.y - a.y) * e} ${pt.x},${pt.y}`);
-    trav = pt;
-    setCam(pt.x, pt.y, Math.exp(Math.log(s0) + (Math.log(sEnd) - Math.log(s0)) * e + dip * Math.sin(Math.PI * e)));
-  }, tok);
+  const bez = e => { const u = 1 - e; return { x: u * u * a.x + 2 * u * e * c.x + e * e * b.x, y: u * u * a.y + 2 * u * e * c.y + e * e * b.y }; };
+  // arc length along the curve, so the drawn trail ends exactly under the moving dot
+  const M = 120, acc = [0]; let prevPt = bez(0);
+  for (let i = 1; i <= M; i++) { const q = bez(i / M); acc.push(acc[i - 1] + Math.hypot(q.x - prevPt.x, q.y - prevPt.y)); prevPt = q; }
+  const arc = e => { const t = e * M, i = Math.min(M - 1, Math.floor(t)); return (acc[i] + (acc[i + 1] - acc[i]) * (t - i)) / acc[M]; };
+  const N = Math.round(dur / 35), cams = [], dot = [], dash = [];
+  for (let i = 0; i <= N; i++) {
+    const e = easeS(i / N), pt = bez(e);
+    cams.push({ x: pt.x, y: pt.y, s: Math.exp(Math.log(s0) + (Math.log(sEnd) - Math.log(s0)) * e + dip * Math.sin(Math.PI * e)) });
+    dot.push(pt); dash.push({ strokeDashoffset: (1 - arc(e)).toFixed(4) });
+  }
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', `M${a.x},${a.y}Q${c.x},${c.y} ${b.x},${b.y}`); path.setAttribute('pathLength', '1');
+  path.style.strokeDasharray = '1 1'; path.style.strokeDashoffset = '1';
+  trailG.appendChild(path);
+  const draw = path.animate(dash, { duration: reduce ? 1 : dur, easing: 'linear', fill: 'forwards' });
+  trav = b;
+  return Promise.all([leg(cams, dur, tok, dot), runAnims([draw], tok)]).then(r => r[0] && r[1]);
 };
 // the card: build the next layer early so its photos are decoded before it shows
 const prep = html => {
@@ -959,6 +992,7 @@ const stopCard = (d, k, stops, p) => {
 };
 const setPaused = v => {
   paused = v; showEl.classList.toggle('paused', v);
+  tourAnims.forEach(x => { if (x.playState === 'finished') return tourAnims.delete(x); v ? x.pause() : x.play(); });
   pauseBtn.innerHTML = v ? PLAY_I : PAUSE_I; pauseBtn.setAttribute('aria-label', v ? 'Play' : 'Pause');
 };
 const startShow = async () => {
@@ -1002,7 +1036,8 @@ const startShow = async () => {
 const endShow = () => {
   if (!presenting) return;
   playToken++; presenting = false; cur = null; trav = null; setPaused(false);
-  traveler.style.opacity = 0; trailG.innerHTML = '';
+  layout(); tourAnims.forEach(x => x.cancel()); tourAnims.clear(); legAnims = [];
+  traveler.style.opacity = 0; traveler.style.transform = ''; trailG.innerHTML = '';
   document.querySelectorAll('.pin.ahead').forEach(e => e.classList.remove('ahead'));
   showCard.classList.remove('on'); showCard.style.height = '0px'; showCard.innerHTML = '';
   card.classList.remove('presenting'); document.body.style.overflow = '';
